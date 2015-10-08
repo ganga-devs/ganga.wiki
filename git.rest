@@ -1,0 +1,92 @@
+Introduction to Git
+===================
+
+I'm not going to try to write a full Git tutorial since that's been done so well by so many other. If you're brand-new to Git and have never used it before I recommend going to https://try.github.io and doing that tutorial. Atlassian also have a good set of tutorials about how to use Git for most usual tasks at https://www.atlassian.com/git/tutorials/.
+
+The URL of our repository will be ``git@github.com:ganga-devs/ganga.git`` or ``https://github.com/ganga-devs/ganga.git`` depending on which method you want to use. They both do the same thing but can use different authentication methods.
+
+We will be hosting Ganga on GitHub so you will need a GitHub account to upload code. You can join at https://github.com/join and once you have, tell one of the other developers your GitHub username so you can be added to the team.
+
+Git workflow
+============
+
+Git itself does not prescribe a workflow but we have decided to use a specific one. It is called git-flow and is described at http://nvie.com/posts/a-successful-git-branching-model/. The summary of it is that all development work happens on the *develop* branch. When a release is made, a branch is taken from *develop*, tested until we are happy and then merged into *master*. This way, *master* will only contain released code.
+
+While all development work occurs on *develop*, it is encouraged to not commit directly to that branch. Git makes creating and managing branches very easy and so what should be done is to make a branch from *develop*, make your changes there and then merge them back when that feature is finished. git-flow says these branches should be named *feature/<name-here>*. If it is a small feature you do not have to upload (or 'push') you branch while it is being worked on but if it is a large feature which you want other to collaborate on then pushing the branch is a good idea.
+
+To make life easier, there is a git plugin you can download which provides built-in functionality for following the git-flow model. The code is available at https://github.com/nvie/gitflow and the documentation is at https://github.com/nvie/gitflow/wiki/Command-Line-Arguments
+
+Cloning the repo
+----------------
+
+To make a local copy of the code you need to first clone the repo and then run the git-flow initialisation to set up the branches correctly.
+
+.. code-block:: bash
+
+    git clone git@github.com:ganga-devs/ganga.git #Get the code
+    git branch master origin/master #Track the master branch too
+    git flow init -d #Set up git-flow with the defaults
+
+Making a bug fix
+----------------
+
+To demonstrate this, to start from a case where you have checked out the code locally using the instructions above to where the bugfix is scheduled for the next release you need to do the following:
+
+.. code-block:: bash
+
+    git flow feature start bugfix42
+
+This has created a branch called _feature/bugfix42_ which will contain your code while working on it. At this point you can start making changes to the code and running unit tests to make sure it works. To keep track of what you have changed you can do:
+
+.. code-block:: bash
+
+    git status
+    git diff
+
+Once you want to commit your changes do:
+
+.. code-block:: bash
+
+    git add python/Ganga/Core/exceptions.py #Or whatever
+    git commit #This will open a text editor for the commit message
+
+You can repeat the last two steps as many times as you wish to continue fixing the bug. Once it is fixed and the tests are working you can merge that code back into _develop_. Any code in _develop_ will be included in the next release.
+
+.. code-block:: bash
+
+    git flow feature finish bugfix42
+    git push
+
+Style stuff
+===========
+
+When committing is a good idea if everyone follows a similar Git commit format. The recommendation from `Tim Pope <http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html>`_ and discussed by `Chris Beams <http://chris.beams.io/posts/git-commit/>`_ is to follow a template like::
+
+    Capitalized, short (50 chars or less) summary
+    
+    More detailed explanatory text, if necessary.  Wrap it to about 72
+    characters or so.  In some contexts, the first line is treated as the
+    subject of an email and the rest of the text as the body.  The blank
+    line separating the summary from the body is critical (unless you omit
+    the body entirely); tools like rebase can get confused if you run the
+    two together.
+    
+    Write your commit message in the imperative: "Fix bug" and not "Fixed bug"
+    or "Fixes bug."  This convention matches up with commit messages generated
+    by commands like git merge and git revert.
+    
+    Further paragraphs come after blank lines.
+    
+    - Bullet points are okay, too
+    
+    - Typically a hyphen or asterisk is used for the bullet, followed by a
+      single space, with blank lines in between, but conventions vary here
+    
+    - Use a hanging indent
+
+This will ensure that the command-line and web tools display the commit messages correctly.
+
+Understanding Git
+=================
+
+If you want to understand a but about why Git works how it does or how things are structured, there is a good post at http://tom.preston-werner.com/2009/05/19/the-git-parable.html
