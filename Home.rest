@@ -1,0 +1,3 @@
+Welcome to the ganga wiki!
+
+ - `Git guidelines </ganga-devs/ganga/wiki/git>`_
