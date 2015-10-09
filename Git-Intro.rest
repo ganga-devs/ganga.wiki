@@ -57,6 +57,96 @@ You can repeat the last two steps as many times as you wish to continue fixing t
     git flow feature finish bugfix42
     git push
 
+Updating a long-lived branch to ``develop``
+===========================================
+
+Move to the feature branch you want to update with
+
+.. code-block:: bash
+
+    git flow feature checkout my-new-feature
+
+and then merge in the changes from develop with
+
+.. code-block:: bash
+
+    git merge develop
+
+It will automatically merge everything it can but if there are any conflicts then it will inform you. Open those files and manually fix the merge. The merge conflict in the file will look something like::
+
+    <<<<<<< HEAD
+    your changes
+    =======
+    develop's changes
+    >>>>>>> develop
+
+which you will need to edit to look like::
+
+    your and develop's changes combined
+
+You can then ``git add`` and resolved files and once they're all done, run
+
+.. code-block:: bash
+
+    git commit
+
+There's some more help in the `GitHub Help Centre <https://help.github.com/articles/resolving-a-merge-conflict-from-the-command-line/>`_.
+
+Useful tools and aliases
+=======================
+
+Apart from git-flow which has already been mentioned, there are a number of useful tools for working with Git.
+
+Aliases
+-------
+
+Like an alias in bash, it's possible to make shortcuts to make daily life a little easier. At the very least I recommend adding shortcuts for ``commit``, ``status`` and ``checkout``. You do this using the ``git config`` command. Run:
+
+.. code-block:: bash
+
+    git config --global alias.ci commit
+    git config --global alias.st status
+    git config --global alias.co checkout
+
+which allows you to write:
+
+.. code-block:: bash
+
+    git co develop #Checks out the develop branch
+
+You can make any aliases you want and even make them run other back commands by pre-pending ``!`` to the target.
+
+Pretty log
+----------
+
+``git log`` will print a list of all the commits on the current branch in a similar way to ``svn log``. You can make it give you more information though using the method described at `A better git log  <https://coderwall.com/p/euwpig/a-better-git-log>`_. All you need to do is add an alias for ``git lg`` with:
+
+.. code-block:: bash
+
+    git config --global alias.lg "log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit"
+
+and then you can just run ``git lg`` and get a very nice pretty output with a graphical view of the branches.
+
+``git up``
+----------
+
+Better than ``git pull`` for many cases is https://github.com/msiemens/PyGitUp
+
+.. code-block:: bash
+
+    pip install git-up --user
+
+and make sure ``~/.local/bin`` is in your path.
+
+Other tools
+-----------
+
+``tig`` is an interactive version of ``git log`` with some very nice features.
+
+``gitk`` is a GUI version of the same.
+
+``git gui`` is a built-in tool for making commits and pushing. It's useful for being able to easily commit only certain lines from files.
+
 Style stuff
 ===========
 
