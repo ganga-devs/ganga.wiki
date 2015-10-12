@@ -27,16 +27,16 @@ To make a local copy of the code you need to first clone the repo and then run t
     git branch master origin/master #Track the master branch too
     git flow init -d #Set up git-flow with the defaults
 
-Making a bug fix
-----------------
+Making a new feature
+--------------------
 
-To demonstrate this, to start from a case where you have checked out the code locally using the instructions above to where the bugfix is scheduled for the next release you need to do the following:
+To demonstrate this, to start from a case where you have checked out the code locally using the instructions above to where the feature is scheduled for the next release you need to do the following:
 
 .. code-block:: bash
 
-    git flow feature start bugfix42
+    git flow feature start my-feature
 
-This has created a branch called _feature/bugfix42_ which will contain your code while working on it. At this point you can start making changes to the code and running unit tests to make sure it works. To keep track of what you have changed you can do:
+This has created a branch called *feature/my-feature* which will contain your code while working on it. At this point you can start making changes to the code and running unit tests to make sure it works. To keep track of what you have changed you can do:
 
 .. code-block:: bash
 
@@ -50,12 +50,23 @@ Once you want to commit your changes do:
     git add python/Ganga/Core/exceptions.py #Or whatever
     git commit #This will open a text editor for the commit message
 
-You can repeat the last two steps as many times as you wish to continue fixing the bug. Once it is fixed and the tests are working you can merge that code back into _develop_. Any code in _develop_ will be included in the next release.
+When you want to share the code with others or want to merge the code back in, use:
 
 .. code-block:: bash
 
-    git flow feature finish bugfix42
-    git push
+    git flow feature publish my-feature
+
+which will push the branch to GitHub where everyone can see it. To merge the code back into *develop* we use GitHub's *pull request* functionality. Find your branch on the `list of branches <https://github.com/ganga-devs/ganga/branches>`_ and press the 'New pull request' button on the right. Type a nice descriptive message about what the feature does and how it works and press 'Create pull request'.
+
+Once other people have commented on your code and it's agreed that it should be merged, press the 'Merge pull request' button at the bottom (you might need to update your branch from develop for this to work).
+
+Any code in *develop* will be included in the next release.
+
+To clean up, delete your local branch with
+
+.. code-block:: bash
+
+    git branch -D feature/my-feature
 
 Updating a long-lived branch to ``develop``
 ===========================================
