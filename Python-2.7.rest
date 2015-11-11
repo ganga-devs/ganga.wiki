@@ -1,0 +1,20 @@
+Ganga will soon move to requiring Python 2.7. Most modern Linux distributions come with it pre-installed, the main exception being Red Hat Enterprise Linux 6 (and therefore Scientific Linux 6).
+
+Red Hat and Scientific Linux 6
+------------------------------
+
+RHEL now comes with a system for acquiring updated version of software separately to the system version through something called `Software Collections <https://www.softwarecollections.org>`_. This makes it possible for a system administrator to install Python 2.7 without it interfering with the default Python 2.6 install.
+
+Following the instructions at `python27 <https://www.softwarecollections.org/en/scls/rhscl/python27/>`_ boils down to::
+
+    yum install https://www.softwarecollections.org/en/scls/rhscl/python27/epel-6-x86_64/download/rhscl-python27-epel-6-x86_64.noarch.rpm
+    yum install python27
+
+or add the ``https://www.softwarecollections.org/repos/rhscl/python27/epel-6-x86_64`` repo and ``yum install python27``.
+
+This will work on both RHEL6 and SL6 but Scientific Linux has it's own version as well which can be found at `Software Collections for Scientific Linux <http://linux.web.cern.ch/linux/scl/#inst>`_
+
+Other distros
+-------------
+
+If you are running a standard desktop distribution like Fedora, Ubuntu or openSUSE then you will almost certainly already have Python 2.7 available. RHEL7 (and therefore CentOS 7 AND CC7) come with Python 2.7 be default too.
