@@ -1,0 +1,8 @@
+The release process for Ganga is in a state of flux while moving to GitHub and Jenkins. As of now, the process is thus:
+
+1) At https://ganga-ci.cern.ch/jenkins/view/Release/ press 'Run' and enter the release number.
+2) Once the first job ('Start Release') has completed successfully, go to gangage@lxplus.cern.ch and run ``~/bin/test-from-github $VERSION``. That script should walk you through what it needs.
+3) Once you are happy with all the tests, go to https://ganga-ci.cern.ch/jenkins/view/Release/ and press the run button in the far-right job to finish the release.
+4) Go to gangage@lxplus.cern.ch and run ``~/bin/install-from-github $VERSION``
+
+Once we have fully migrated to GitHub/Jenkins, only step 1 and 3 will be needed and this page will be updated to reflect this.
