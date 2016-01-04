@@ -26,3 +26,5 @@ You can always download a `.zip/.tar.gz` of a release from github [here](https:/
 
 Note that this will not install any of the additional packages Ganga requires so you may have import errors when running. If so, please install the appropriate python packages on your system.
 
+## First Steps
+
