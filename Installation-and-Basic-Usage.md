@@ -30,7 +30,8 @@ Note that this will not install any of the additional packages Ganga requires so
 
 When starting Ganga, you are greeted with a Ganga IPython prompt that gives you access to the Ganga Public Interface (GPI)  on top of the usual IPython functionality:
 
-``` *** Welcome to Ganga ***
+```
+*** Welcome to Ganga ***
 Version: 6.1.13
 Documentation and support: http://cern.ch/ganga
 Type help() or help('index') for online help.
@@ -46,4 +47,5 @@ For help visit the ATLAS Distributed Analysis Help eGroup:
   https://groups.cern.ch/group/hn-atlas-dist-analysis-help/
 
 [13:15:51]
-Ganga In [1]: ```
+Ganga In [1]: 
+```
