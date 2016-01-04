@@ -32,4 +32,6 @@ Registry Slice: jobs (4 objects)
 
 #### Removing Jobs
 
+#### Performing Bulk Job Operatins
+
 #### Export and Import of Jobs
