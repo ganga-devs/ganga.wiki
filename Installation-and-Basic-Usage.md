@@ -86,6 +86,8 @@ Now typing `index` at the prompt will list all the objects, etc. available. You 
 help(Job)
 ```
 
+You also have IPython's tab-complete service available to help identify members of an object.
+
 ## Hello World with Ganga
 
 We are now in a position to submit our first job. This will take the defaults of the Ganga Job object which is to run `echo 'Hello World'` on the machine you're currently running on:
