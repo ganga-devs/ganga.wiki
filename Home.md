@@ -1,7 +1,7 @@
 ## Welcome to the Ganga wiki!
 
- - `Git guidelines </ganga-devs/ganga/wiki/Git-Intro>`_
- - `Release process </ganga-devs/ganga/wiki/Release-process>`_
+ - [Git guidelines](/ganga-devs/ganga/wiki/Git-Intro)
+ - [Release process](/ganga-devs/ganga/wiki/Release-process)
 
 
 ## Full Ganga Tutorial
