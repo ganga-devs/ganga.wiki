@@ -1,4 +1,4 @@
-## Installation
+# Installation
 
 There are several ways to install and run Ganga:
 
@@ -18,7 +18,7 @@ There is an install script provided [here](http://ganga.web.cern.ch/ganga/downlo
 
 `python ganga-install --extern=GangaDirac <RELEASE>`
 
-### From Github
+#### From Github
 
 You can always download a `.zip/.tar.gz` of a release from github [here](https://github.com/ganga-devs/ganga/releases). Simply unzip the file where you want Ganga to be available and then you can run it using:
 
