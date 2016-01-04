@@ -49,3 +49,40 @@ For help visit the ATLAS Distributed Analysis Help eGroup:
 [13:15:51]
 Ganga In [1]: 
 ```
+
+#### Online Help
+
+The documentation for all objects and functions in Ganga can be accessed using the help system:
+
+```
+[13:25:29]
+Ganga In [1]: help() 
+************************************
+
+*** Welcome to Ganga ***
+Version: 6.1.13
+Documentation and support: http://cern.ch/ganga
+Type help() or help('index') for online help.
+
+This is free software (GPL), and you are welcome to redistribute it
+under certain conditions; type license() for details.
+
+
+
+This is an interactive help based on standard pydoc help.
+
+Type 'index'  to see GPI help index.
+Type 'python' to see standard python help screen.
+Type 'interactive' to get online interactive help from an expert.
+Type 'quit'   to return to Ganga.
+************************************
+
+help> 
+```
+
+Now typing `index` at the prompt will list all the objects, etc. available. You can also directly access the documentation for an object using `help` directly:
+
+```
+help(Job)
+```
+
