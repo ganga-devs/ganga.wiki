@@ -30,7 +30,7 @@ Note that this will not install any of the additional packages Ganga requires so
 
 When starting Ganga, you are greeted with a Ganga IPython prompt that gives you access to the Ganga Public Interface (GPI)  on top of the usual IPython functionality:
 
-`*** Welcome to Ganga ***`
+`*** Welcome to Ganga ***`_
 `Version: 6.1.13`
 `Documentation and support: http://cern.ch/ganga`
 `Type help() or help('index') for online help.`
