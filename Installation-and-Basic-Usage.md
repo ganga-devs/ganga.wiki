@@ -30,20 +30,20 @@ Note that this will not install any of the additional packages Ganga requires so
 
 When starting Ganga, you are greeted with a Ganga IPython prompt that gives you access to the Ganga Public Interface (GPI)  on top of the usual IPython functionality:
 
-`*** Welcome to Ganga ***
-Version: 6.1.13
-Documentation and support: http://cern.ch/ganga
-Type help() or help('index') for online help.
+`*** Welcome to Ganga ***`
+`Version: 6.1.13`
+`Documentation and support: http://cern.ch/ganga`
+`Type help() or help('index') for online help.`
 
-This is free software (GPL), and you are welcome to redistribute it
-under certain conditions; type license() for details.
+`This is free software (GPL), and you are welcome to redistribute it`
+`under certain conditions; type license() for details.`
 
 
-Ganga.Utility.Config               : INFO     reading config file /home/mws/Ganga/install/6.1.14-pre/python/GangaAtlas/Atlas.ini
-Ganga.Utility.Config               : INFO     reading config file /home/mws/.gangarc
+`Ganga.Utility.Config               : INFO     reading config file /home/mws/Ganga/install/6.1.14-pre/python/GangaAtlas/Atlas.ini`
+`Ganga.Utility.Config               : INFO     reading config file /home/mws/.gangarc`
 
-For help visit the ATLAS Distributed Analysis Help eGroup:
-  https://groups.cern.ch/group/hn-atlas-dist-analysis-help/
+`For help visit the ATLAS Distributed Analysis Help eGroup:`
+  `https://groups.cern.ch/group/hn-atlas-dist-analysis-help/`
 
-[13:15:51]
-Ganga In [1]: `
+`[13:15:51]`
+`Ganga In [1]: `
