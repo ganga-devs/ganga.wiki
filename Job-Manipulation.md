@@ -1,5 +1,7 @@
 There are several ways to control and manipulate your jobs within Ganga. 
 
+#### Accessing Jobs in the Repository
+
 #### Copying Jobs
 
 You can copy jobs using the `copy` method or using the cop-constructor in the Job creation. The job status is always set to `new`:
@@ -23,3 +25,11 @@ Registry Slice: jobs (4 objects)
          |       new |     copy2 |         |     Executable |          Local |                                              |                               
 
 ```
+
+#### Resubmitting Jobs
+
+#### Forcing to Failed
+
+#### Removing Jobs
+
+#### Export and Import of Jobs
