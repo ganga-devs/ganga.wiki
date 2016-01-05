@@ -95,3 +95,12 @@ Available operations are: `submit`, `copy`, `kill`, `resubmit`, `remove`. These 
 
 #### Export and Import of Jobs
 
+Ganga is able to export a Job object using the `export` method which will create a human readable text file that you can edit manually and then load in using `load`:
+
+```
+export(Job(), 'my_job.txt')
+jlist = load('my_job.txt')
+jlist[0].submit()
+```
+
+Note that you can only export jobs in `new` state (see [#77](https://github.com/ganga-devs/ganga/issues/77) ) or more accurately, with unprepared applications.
