@@ -91,6 +91,7 @@ Given this selection, you can then perform a number of operations on all of the 
 jobs.select(status='new').submit()
 ```
 
-Available operations are: `submit`, `copy`, `kill`, `resubmit`, `remove`.
+Available operations are: `submit`, `copy`, `kill`, `resubmit`, `remove`. These also take the `keep_going` argument which, if set to `True` will mean that it will keep looping through the jobs even if an error occurs performing the operation on one of them. These operations can also be performed on subjobs as well - see [here](https://github.com/ganga-devs/ganga/wiki/Splitters-and-Post-Processors) for more info.
 
 #### Export and Import of Jobs
+
