@@ -103,4 +103,4 @@ jlist = load('my_job.txt')
 jlist[0].submit()
 ```
 
-Note that you can only export jobs in `new` state (see [#77](https://github.com/ganga-devs/ganga/issues/77) ) or more accurately, with unprepared applications.
+Note that you can only export jobs in `new` state (see [#29](https://github.com/ganga-devs/ganga/issues/29) ) or more accurately, with unprepared applications.
