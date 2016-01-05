@@ -54,12 +54,20 @@ Note that, as above, this can also be used on `completed` jobs, though it's back
 Sometimes you may encounter a problem where the job has been marked `completed` by the backend but you notice in the logs that there was a problem which renders the output useless. To mark this job as `failed`, you can do:
 
 ```
-jobs(0).force_status('failed')
+jobs(1).force_status('failed')
 ```
 
 Note that there are PostProcessors in Ganga that can help with a lot of these kind of problems.
 
 #### Removing Jobs
+
+As you submit more jobs, your Ganga repository will grow and could become quite large. If you have finished with jobs it is good practise to remove them from the repository:
+
+```
+jobs(2).remove()
+```
+
+This will remove all associated files and directories from disk.
 
 #### Performing Bulk Job Operations
 
