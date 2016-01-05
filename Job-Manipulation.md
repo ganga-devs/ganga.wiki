@@ -41,7 +41,23 @@ jobs['copy2']
 
 #### Resubmitting Jobs
 
+Jobs can fail for any number of reasons and often it's a transient problem that resubmitting the job will solve. To do this in Ganga, simply call the `resubmit` method:
+
+```
+jobs(0).resubmit()
+```
+
+Note that, as above, this can also be used on `completed` jobs, though it's backend and application dependent.
+
 #### Forcing to Failed
+
+Sometimes you may encounter a problem where the job has been marked `completed` by the backend but you notice in the logs that there was a problem which renders the output useless. To mark this job as `failed`, you can do:
+
+```
+jobs(0).force_status('failed')
+```
+
+Note that there are PostProcessors in Ganga that can help with a lot of these kind of problems.
 
 #### Removing Jobs
 
