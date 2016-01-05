@@ -71,4 +71,24 @@ This will remove all associated files and directories from disk.
 
 #### Performing Bulk Job Operations
 
+There are several job operations you can perform in bulk from a set of jobs. To obtain a list of jobs, you can either use the array syntax described above or the `select` method:
+
+```
+# can select on ids, name, status, backend, application
+jobs.select(status='new')
+jobs.select(backend='Local')
+jobs.select(ids=[1,3])
+
+# can restrict on min/max id
+jobs.select(1,3, application='Executable')
+```
+
+Given this selection, you can then perform a number of operations on all of the jobs at once:
+
+```
+jobs.select(status='new').submit()
+```
+
+Available operations are: `submit`, `copy`, `kill`, `resubmit`, `remove`.
+
 #### Export and Import of Jobs
