@@ -16,7 +16,8 @@ j.peek("stdout")
 # Send a script
 open('my_script.sh', 'w').write("""#!/bin/bash
 echo 'Current dir: ' `pwd`
-echo 'Contents:' `ls -ltr`
+echo 'Contents:'
+ls -ltr
 echo 'Args: ' $@
 """)
 j = Job()
