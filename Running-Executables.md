@@ -19,7 +19,7 @@ open('my_script.sh', 'w').write("""
 echo 'Current dir: ' `pwd`
 echo 'Contents:' `ls -ltr`
 echo 'Args: ' $@
-"""
+""")
 j = Job()
 j.application = Executable()
 j.application.exe = File('my_script.sh')
