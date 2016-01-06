@@ -28,3 +28,5 @@ j.submit()
 # Wait for completion
 j.peek("stdout")
 ```
+
+If your executable requires more than one file to run, you can use the `inputfiles` field of the `Job` object to send this across as well (see [here](https://github.com/ganga-devs/ganga/wiki/Input-and-Output-Data)).
