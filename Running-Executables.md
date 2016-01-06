@@ -1,0 +1,30 @@
+You can run any executable or script through Ganga using the `Executable` application. This accepts either a full path to an already installed exe (e.g. on CVMFS) or a Ganga `File` object that will be sent with your job. You can also supply arguments with the options in the `Executable` object. 
+
+As an example:
+
+```
+# Already existing Exe
+j = Job()
+j.application = Executable()
+j.application.exe = '/bin/ls'
+j.application.args = ['-l', '-h']
+j.submit()
+
+# Wait for completion
+j.peek("stdout")
+
+# Send a script
+open('my_script.sh', 'w').write("""
+#!/bin/bash
+echo 'Current dir: ' `pwd`
+echo 'Contents:' `ls -ltr`
+echo 'Args: ' $@
+"""
+j = Job()
+j.application = Executable()
+j.application.exe = File('my_script.sh')
+j.submit()
+
+# Wait for completion
+j.peek("stdout")
+```
