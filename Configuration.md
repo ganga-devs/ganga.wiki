@@ -1,6 +1,6 @@
 There are several ways that you can configure and control how Ganga behaves. There are 3 different ways to do this:
 
-1. Edit the options in your ~/.gangarc file
+1. Edit the options in your `~/.gangarc` file
 2. Supply command line options:
 
 ```
