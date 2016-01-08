@@ -1,10 +1,7 @@
 There are several ways that you can configure and control how Ganga behaves. There are 3 different ways to do this:
 
 1. Edit the options in your `~/.gangarc` file
-2. Supply command line options:
-```
-ganga -o[Logging]Ganga.Lib=DEBUG
-```
+2. Supply command line options:  `ganga -o[Logging]Ganga.Lib=DEBUG`
 3. At runtime using the `config` variable:
 ```
 # print full config
