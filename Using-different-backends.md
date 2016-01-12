@@ -5,5 +5,29 @@ One of the main benefits of Ganga is that you can submit to different clusters/s
 This is the default and refers to the machine that Ganga is running on. The job will be spawned as a separate process, independent of Ganga. Typical usage is:
 
 ```
+j = Job()
+j.backend = Local()
+j.submit()
+```
 
+There are no editable options for the object itself but there are two config options that you can view with `help(Local)`.
+
+#### Batch Backends
+
+Ganga supplies backend objects for most of the major batch systems around - LSF, PBS and  Condor. You should obviously use the one that is relevant to the system you are running on. Typical usage is detailed below though as with all these, you can get more help using `help(<backend>)` and `config.<backend>`:
+
+#### LSF
+The default setup will work for LSF set up at CERN but you can change the patterns searched for in the output of the LSF commands if these are different in your particular setup
+```
+j = Job()
+j.backend = LSF()
+j.backend.queue = '1nh'
+```
+
+#### PBS
+
+```
+j = Job()
+j.backend = LSF()
+j.backend.queue = '1nh'
 ```
