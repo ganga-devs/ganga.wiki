@@ -14,6 +14,12 @@ config.Logging
 config.Logging['Ganga.Lib'] = 'DEBUG'
 ```
 
+The config system also provides a set of `default_` options for each Ganga object which override what values the object starts with on creation. e.g.
+
+```
+config.defauls_Executable.exe = 'ls'
+```
+
 In addition to this, you can also supply a `~/.ganga.py` file that will be executed just as if you'd typed the commands when Ganga starts up e.g. this will show all running jobs when you start Ganga if put into the `~/.ganga.py` file:
 
 ```
