@@ -1,3 +1,5 @@
+## Introduction to Tasks
+
 Even with Ganga, you can find that you may find managing a large set of jobs and steps in an analysis to be a bit cumbersome. The GangaTasks package was developed to help with these larger scale analyses and remove as much of the 'busy work' as possible. It can automatically submit jobs to keep a set number running, it can create new jobs when others complete and chain their data together, it can automatically transfer data around as required and a number of other things as well. As with all of Ganga it is based on the plugin system and so you can easily extend some elements of it to better suit your requirements.
 
 GangaTasks essentially adds 3 new objects that control all aspects of the overall task:
@@ -11,44 +13,50 @@ GangaTasks essentially adds 3 new objects that control all aspects of the overal
 
 A typical example of how this structure works would be in a two stage analysis where you generate some MC in the first step and then run some analysis code on the output of this data. You would create an overall Task to manage both steps. Each step would have an associated Transform with the first being setup as MC generation and the second doing the analysis. You would set the input data of the second transform to be the output data of the first. Then, while running your Task, Units will be created to cover the number of events you wanted to create and jobs will be submitted for each of these. As these complete new units and jobs will be created by the analysis Transform to cover that step.
 
-== Basic Core Usage ==
+## Basic Core Usage
 
 It's quite likely you will want to develop your own plugins to maximise your use of GangaTasks, however there is a set of generalised classes that can get you started. Typical use of these is shown below:
 
- # First create the overall Task
- t = CoreTask()
+```
+# First create the overall Task
+t = CoreTask()
 
- # Now create the Transform ( -> Job template)
- trf = CoreTransform()
- trf.application = Executable()
- trf.backend = Dirac()
+# Now create the Transform ( -> Job template)
+trf = CoreTransform()
+trf.application = Executable()
+trf.backend = Dirac()
 
- # Set the unit splitter (unique to CoreTransform - you may have better ways of creating units in your own plugins)
- # This will create a unit based on the splitting of any given splitter
- # If you put in your own splitter here, use the trf.fields_to_copy string list to tell Tasks which fields of a Job to preserve from the split
- # Here, Tasks already knows about GenericSplitter and knows that we want to change the 'application' object for each Unit/Master Job
- trf.unit_splitter = GenericSplitter()
- trf.unit_splitter.attribute = "application.args"
- trf.unit_splitter.values = [ 'arg 1', 'arg 2', 'arg 3' ]
+# Set the unit splitter (unique to CoreTransform - you may have better ways of creating units in your own plugins)
+# This will create a unit based on the splitting of any given splitter
+# If you put in your own splitter here, use the trf.fields_to_copy string list to tell Tasks which fields of a Job to preserve from the split
+# Here, Tasks already knows about GenericSplitter and knows that we want to change the 'application' object for each Unit/Master Job
+trf.unit_splitter = GenericSplitter()
+trf.unit_splitter.attribute = "application.args"
+trf.unit_splitter.values = [ 'arg 1', 'arg 2', 'arg 3' ]
 
- # Append the tranform
- t.appendTransform( trf )
+# Append the tranform
+t.appendTransform( trf )
 
- # set the maximum number of active jobs to have running (allows for throttling)
- t.float = 100
+# set the maximum number of active jobs to have running (allows for throttling)
+t.float = 100
 
- # run the Task
- t.run()
+# run the Task
+t.run()
+```
 
-After running the above commands you won't see much happen initially as Tasks runs on a separate monitoring loop that triggers every 30s (configurable in .gangarc). Eventually though you will see the units created and then jobs for each of these units will be submitted. To see the progress of your tasks use:
+After running the above commands you won't see much happen initially as Tasks runs on a separate monitoring loop that triggers every 30s (configurable in `~/.gangarc`). Eventually though you will see the units created and then jobs for each of these units will be submitted. To see the progress of your tasks use:
 
- tasks
- tasks(0).overview()
+```
+tasks
+tasks(0).overview()
+```
 
 Tasks can also take advantage of using queues for submission as well. Simply add:
 
- # note - done at the transform level rather than task level as different backends may not need it
- trf.max_active_threads = 10  # optional - specifies the max number of submissions to queue up
- trf.submit_with_threads = True
+```
+# note - done at the transform level rather than task level as different backends may not need it
+trf.max_active_threads = 10  # optional - specifies the max number of submissions to queue up
+trf.submit_with_threads = True
+```
  
-== Job Chaining ==
+## Job Chaining
