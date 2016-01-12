@@ -25,5 +25,15 @@ Ganga In [39]:
 
 To add a function call to the queue such as a submit call, do the following:
 ```
+for i in range(1, 20):
+    j = Job()
+    queues.add( j.submit )
+```
 
+You can also supply your own functions as well as provide arguments to these functions:
+```
+def f(x):
+    print x
+
+queues.add(f, args=(123,))
 ```
