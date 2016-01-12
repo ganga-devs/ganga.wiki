@@ -36,3 +36,17 @@ echo hello2 ; MYENV = test2  # subjob 2
 ```
 
 ## GangaDatsetSplitter
+
+The `GangaDatasetSplitter` is provided as an easy way of splitting over a number input data files given in the `inputdata` field of a job. The splitter will create a subjob per GangaDataset and then additionally, keep the maximum number of files per subjob to the given value (default is 5). A typical example is:
+
+```
+j = Job()
+j.application.exe = 'more'
+j.application.args = ['__GangaInputData.txt__']
+j.inputdata = [ GangaDataset( files=LocalFile('*.txt') ), GangaDataset( files=LocalFile('*.sh') ) ]
+j.splitter = GangaDatasetSplitter()
+j.splitter.files_per_subjob = 2
+j.submit()
+```
+
+This will produce at least 2 subjobs with additional subjobs if there are more than 2 `txt` or `sh` files. If you check the output you will see the list of files that each subjob was given.
