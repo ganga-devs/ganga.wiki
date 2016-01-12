@@ -82,7 +82,7 @@ help>
 
 Now typing `index` at the prompt will list all the objects, etc. available. You can also directly access the documentation for an object using `help` directly:
 
-```
+```python
 help(Job)
 ```
 
@@ -92,7 +92,7 @@ You also have IPython's tab-complete service available to help identify members 
 
 We are now in a position to submit our first job. This will take the defaults of the Ganga Job object which is to run `echo 'Hello World'` on the machine you're currently running on:
 
-```
+```python
 j = Job()
 j.submit()
 ```
@@ -141,19 +141,19 @@ Ganga In [8]:
 
 You can get more info about your job by selecting it from the repository:
 
-```
+```python
 jobs(0)
 ```
 
 You can also select specific info about the job object, e.g. the application that was run:
 
-```
+```python
 jobs(0).application
 ```
 
 To check the `stdout/stderr` of a job, you can use a couple of methods:
 
-```
+```python
 jobs(0).peek('stdout', 'more')
 j = jobs(0)
 !more $j.outputdir/stdout
@@ -162,7 +162,7 @@ j = jobs(0)
 ## Scripting and Batch Mode
 
 You can put your ganga commands into a python script and then execute it from the Ganga prompt like this:
-```
+```python
 execfile('submit.py')
 ```
 
