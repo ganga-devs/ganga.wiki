@@ -37,3 +37,13 @@ def f(x):
 
 queues.add(f, args=(123,))
 ```
+
+Queues can also be used to submit subjobs in parallel:
+```
+j = Job()
+j.splitter = GenericSplitter()
+j.splitter.attribute = 'application.args'
+j.splitter.values.append( i for i in range(0, 50) )
+j.parallel_submit = True
+j.submit()
+```
