@@ -1,6 +1,6 @@
 One of the main benefits of Ganga is that you can submit to different clusters/systems (in Ganga, these are termed backends) by only changing one or two lines in your scripts. Though there are often very different ways of submission for each backend, Ganga tries to hide this as much as possible. We'll cover the main options in Ganga Core below:
 
-#### Local Backend
+## Local Backend
 
 This is the default and refers to the machine that Ganga is running on. The job will be spawned as a separate process, independent of Ganga. Typical usage is:
 
@@ -12,12 +12,12 @@ j.submit()
 
 There are no editable options for the object itself but there are two config options that you can view with `help(Local)`.
 
-#### Batch Backends
+## Batch Backends
 
 Ganga supplies backend objects for most of the major batch systems around - LSF, PBS and  Condor. You should obviously use the one that is relevant to the system you are running on. Typical usage is detailed below though as with all these, you can get more help using `help(<backend>)` and `config.<backend>`:
 
 #### LSF
-The default setup will work for LSF set up at CERN but you can change the patterns searched for in the output of the LSF commands if these are different in your particular setup
+The default setup will work for LSF set up at CERN but you can change the patterns searched for in the output of the LSF commands if these are different in your particular setup.
 ```
 j = Job()
 j.backend = LSF()
@@ -25,9 +25,19 @@ j.backend.queue = '1nh'
 ```
 
 #### PBS
-
+Very similar to the LSF backend, this is setup by default to submit to a typical Torque/Maui installation but again, can easily be changed to reflect your specific setup:
 ```
 j = Job()
-j.backend = LSF()
-j.backend.queue = '1nh'
+j.backend = PBS()
+j.submit()
+```
+
+#### Condor
+Condor is a little different than the other backends but should still submit to most typical installations. There is also a requirements object that can be used to specify memory, architecture, etc.
+```
+j = Job()
+j.backend = Condor()
+j.backend.getenv = True  # send the environment to the host
+j.backend.requirements.memory = 1200
+j.submit()
 ```
