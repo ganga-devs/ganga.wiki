@@ -43,7 +43,8 @@ The `GangaDatasetSplitter` is provided as an easy way of splitting over a number
 j = Job()
 j.application.exe = 'more'
 j.application.args = ['__GangaInputData.txt__']
-j.inputdata = [ GangaDataset( files=LocalFile('*.txt') ), GangaDataset( files=LocalFile('*.sh') ) ]
+j.inputdata = [ GangaDataset( files=LocalFile('*.txt') ), 
+                GangaDataset( files=LocalFile('*.sh') ) ]
 j.splitter = GangaDatasetSplitter()
 j.splitter.files_per_subjob = 2
 j.submit()
