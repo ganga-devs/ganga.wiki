@@ -3,7 +3,68 @@ Ganga tries to simplify sending input files and getting output files back as muc
 1. Input Files  
     Files that are sent with the job and are available in the same directory on the worker node that runs it
 2. Input Data  
-    A list of files that the job will run over but which are NOT transferred to the worker. Instead, a flat text file is created on the worker (`__GangaInputData.txt__`) that lists the paths of the given input data. This is useful to access files from Mass or Shared Storage without copying the files.
+    A dataset or list of files that the job will run over but which are NOT transferred to the worker. 
 3. Output Files  
     The name, type and location of the job output
 
+## Basic Input/Output File usage
+
+To start with, we'll show a job that sends an input text file with a job and then sends an output text file back:
+
+```
+# create a script to send
+open('my_script2.sh', 'w').write("""#!/bin/bash
+ls -ltr
+more "my_input.txt"
+echo "TESTING" > my_output.txt
+""")
+
+# create a script to send
+open('my_input.txt', 'w').write('Input Testing works!')
+
+j = Job()
+j.application.exe = File('my_script2.sh')
+j.inputfiles = [ LocalFile('my_input.txt') ]
+j.outputfiles = [ LocalFile('my_output.txt') ]
+j.submit()
+```
+
+After the job completes, you can then view the output directory and see the output file:
+```
+j.peek()   # list output dir contents
+j.peek('my_output.txt')
+```
+
+If the job doesn't produce the output Ganga was expecting, it will mark the job as failed:
+```
+# This job will fail
+j = Job()
+j.application.exe = File('my_script2.sh')
+j.inputfiles = [ LocalFile('my_input.txt') ]
+j.outputfiles = [ LocalFile('my_output_FAIL.txt') ]
+j.submit()
+```
+
+You can also use wildcards in the files as well:
+```
+# This job will pick up both 'my_input.txt' and 'my_output.txt'
+j = Job()
+j.application.exe = File('my_script2.sh')
+j.inputfiles = [ LocalFile('my_input.txt') ]
+j.outputfiles = [ LocalFile('*.txt') ]
+j.submit()
+```
+
+This will work for all backends as well - Ganga handles the changes in protocol behind the scenes, e.g.:
+```
+j = Job()
+j.application.exe = File('my_script2.sh')
+j.inputfiles = [ LocalFile('my_input.txt') ]
+j.outputfiles = [ LocalFile('my_output.txt') ]
+j.backend = Dirac()
+j.submit()
+```
+
+## Input Data Usage
+
+Instead, a flat text file is created on the worker (`__GangaInputData.txt__`) that lists the paths of the given input data. This is useful to access files from Mass or Shared Storage without copying the files.
