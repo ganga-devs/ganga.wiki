@@ -6,7 +6,7 @@ This tutorial is in several stages that cover all of the basic and more of the a
 3. [Job Manipulation](/ganga-devs/ganga/wiki/Job-Manipulation) 
 4. [Running Executables](/ganga-devs/ganga/wiki/Running-Executables) 
 5. [Using different backends](/ganga-devs/ganga/wiki/Using-different-backends) 
-3. [Input and Output Data](/ganga-devs/ganga/wiki/[Input-and-Output-Data) 
+3. [Input and Output Data](/ganga-devs/ganga/wiki/Input-and-Output-Data) 
 4. Splitters and Post Processors
 5. Miscellaneous functionality
 5. Queues
