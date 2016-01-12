@@ -10,7 +10,7 @@ This tutorial is in several stages that cover all of the basic and more of the a
 4. [Splitters and Post Processors](/ganga-devs/ganga/wiki/Splitters-and-Post-Processors)
 5. [Miscellaneous functionality](/ganga-devs/ganga/wiki/Miscellaneous-functionality)
 5. [Queues](/ganga-devs/ganga/wiki/Queues)
-6. Tasks
+6. [Tasks](/ganga-devs/ganga/wiki/Tasks)
 7. Pure Python Usage
 8. Ganga as a Service
 9. Developing a New Application
