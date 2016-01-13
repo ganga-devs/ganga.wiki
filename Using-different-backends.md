@@ -65,7 +65,7 @@ env > ~/dirac_ui/envfile
 [Configuration] 
 RUNTIME_PATH = GangaDirac
 
-[Dirac] 
+[DIRAC] 
 DiracEnvFile = /home/<username>/dirac/envfile
 
 [defaults_GridCommand]
@@ -73,19 +73,17 @@ info = dirac-proxy-info
 init = dirac-proxy-init -g <dirac user group> -M
 ```
 
-* Now setup the DIRAC client (as you should before running Ganga if you want to use it) and then run Ganga. It should ask you to generate a proxy and then leave you at the IPython prompt:
- source ~/dirac/bashrc
- ganga
+* Now setup the DIRAC client (as you should before running Ganga if you want to use it) and then run Ganga. It should ask you to generate a proxy if you haven't already and then leave you at the IPython prompt:
+```
+source ~/dirac_ui/bashrc
+/cvmfs/ganga.cern.ch/runGanga.sh
+```
 
 * To test that all is working, try to submit a basic job to the local machine you're running and then to DIRAC:
- Job().submit()
- Job( backend=Dirac() ).submit()
 ```
-```
-
-Then, to submit to Dirac, you do as before:
-
-```
+j = Job()
+j.backend = Dirac()
+j.submit()
 ```
 
 ## LCG Backends
