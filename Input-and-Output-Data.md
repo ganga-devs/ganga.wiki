@@ -105,9 +105,19 @@ plugins('gangafiles')
 
 #### LocalFile
 
-This is a basic file type that refers to a file on the submission host that Ganga runs on. As in input file, it will pick up the file and send it with you job, as an output file it will be returned with your job and by default put in the `j.outputdir` directory. 
+This is a basic file type that refers to a file on the submission host that Ganga runs on. As in input file, it will pick up the file and send it with you job, as an output file it will be returned with your job and put in the `j.outputdir` directory. 
 
 #### DiracFile
+
+This will store/retrieve files from Dirac data storage, for example:
+```
+j = Job()
+j.application.exe = File('my_script2.sh')
+j.inputfiles = [ LocalFile('my_input.txt') ]
+j.outputfiles = [ DiracFile('my_output.txt') ]
+j.backend = Dirac()
+j.submit()
+```
 
 #### LCGSEFile
 
