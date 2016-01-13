@@ -72,6 +72,9 @@ j.backend = Dirac()
 j.submit()
 ```
 
-## Input Data Usage
+Generally, input data for a job is quite experiment specific. However, Ganga does provide some basic input data functionality in Core that can be used to process a set of remotely stored files without copying them to the worker. This is done with the `GangaDataset` object that takes a list of `GangaFiles` (as you would supply to the `inputfiles` field) and instead of copying them, a flat text file is created on the worker (`__GangaInputData.txt__`) that lists the paths of the given input data. This is useful to access files from Mass or Shared Storage using the mechanisms within the running program, e.g. Opening them with directly with Root.
 
-Instead, a flat text file is created on the worker (`__GangaInputData.txt__`) that lists the paths of the given input data. This is useful to access files from Mass or Shared Storage without copying the files.
+As an example:
+```
+j = Job()
+j.inputdata = 
