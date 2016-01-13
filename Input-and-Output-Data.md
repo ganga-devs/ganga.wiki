@@ -18,6 +18,8 @@ ls -ltr
 more "my_input.txt"
 echo "TESTING" > my_output.txt
 """)
+import os
+os.system('chmod +x my_script2.sh')
 
 # create a script to send
 open('my_input.txt', 'w').write('Input Testing works!')
