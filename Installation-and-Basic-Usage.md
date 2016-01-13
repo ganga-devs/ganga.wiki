@@ -30,7 +30,7 @@ Note that this will not install any of the additional packages Ganga requires so
 
 ## Starting Ganga
 
-As described above, to run Ganga simply execute the `<installdir>/bin/ganga` python script. This will start Ganga and it's associated threads as well as provide you with a Ganga IPython prompt that gives you access to the Ganga Public Interface (GPI) on top of the usual IPython functionality:
+As described above, to run Ganga simply execute the `<installdir>/bin/ganga` python script or the helper script in CVMFS. This will start Ganga and it's associated threads as well as provide you with a Ganga IPython prompt that gives you access to the Ganga Public Interface (GPI) on top of the usual IPython functionality:
 
 ```
 *** Welcome to Ganga ***
