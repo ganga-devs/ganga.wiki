@@ -14,7 +14,7 @@ This isn't just a link to the start-up script because it needs to be run from th
 
 [In Progress]
 
-#### Ganga Install Scriptno
+#### Ganga Install Script
 
 There is an install script provided [here](http://ganga.web.cern.ch/ganga/download/ganga-install) that will not only download and install Ganga but also all the externals required as well. To run it, download it and do the following:
 
