@@ -19,7 +19,7 @@ echo hello 2    # subjob 2
 echo hello 3    # subjob 3
 ```
 
-You can check each one by using:
+Each subjob is essentially another `Job` object with all the parameters set appropriately for the subjob. You can check each one by using:
 ```
 j.subjobs()
 j.subjobs(0).peek("stdout")
@@ -54,4 +54,4 @@ j.splitter.files_per_subjob = 2
 j.submit()
 ```
 
-If you check the output you will see the list of files that each subjob was given.
+If you check the output you will see the list of files that each subjob was given using `j.subjobs()` as above.
