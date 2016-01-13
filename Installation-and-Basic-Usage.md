@@ -176,7 +176,7 @@ execfile('submit.py')
 
 In addition, Ganga can be run in batch mode by just providing a script as the last argument:
 ```
-/cvmfs/ganga.cern.ch/install/LATEST/bin/ganga submit.py
+/cvmfs/ganga.cern.ch/Ganga/install/LATEST/bin/ganga submit.py
 /cvmfs/ganga.cern.ch/runGanga.sh submit.py
 ```
 
