@@ -86,6 +86,12 @@ j.backend = Dirac()
 j.submit()
 ```
 
+* If you go to the Dirac portal:
+
+[https://dirac.gridpp.ac.uk/DIRAC](https://dirac.gridpp.ac.uk/DIRAC)
+
+You should now see your job!
+
 ## LCG Backends
 
 There are several ways to submit 'directly' to the LCG grid through Ganga that detailed below. However, all these require that you have a Grid Proxy available. Ganga will check if you have a proxy when it needs it and prompt to create one if it's not available. To set your config correctly, use the following:
