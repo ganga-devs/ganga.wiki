@@ -24,5 +24,5 @@ In addition to this, you can also supply a `~/.ganga.py` file that will be execu
 
 ```
 slice = jobs.select(status='running')
-slice
+print slice
 ```
