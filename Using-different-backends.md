@@ -48,8 +48,34 @@ j.submit()
 
 ## Dirac Backend
 
-To submit to a Dirac instance is a little different due to the additional options that need to be provided for the proxy. These will depend somewhat on your Dirac instance but for the one hosted by GridPP, use the following settings:
+To submit to a Dirac instance, you will need to have a Dirac proxy available. How this is done will depend somewhat on your Dirac instance but for the one hosted by GridPP, use the following settings:
 
+* Edit your `.gangarc` with:  
+[Configuration]  
+RUNTIME_PATH=GangaDirac
+
+* To configure Ganga to submit using your DIRAC client installation, setup the DIRAC client and export the environment to a file for Ganga to use:
+ source ~/dirac/bashrc
+ env > ~/dirac/envfile
+
+* Now edit your .gangarc file and set the following option:
+
+ [Configuration] 
+ RUNTIME_PATH = GangaDirac
+ [Dirac] 
+ DiracEnvFile = /home/<username>/dirac/envfile
+ [defaults_GridCommand]
+ info = dirac-proxy-info
+ [defaults_GridCommand]
+ init = dirac-proxy-init -g <dirac user group> -M
+
+* Now setup the DIRAC client (as you should before running Ganga if you want to use it) and then run Ganga. It should ask you to generate a proxy and then leave you at the IPython prompt:
+ source ~/dirac/bashrc
+ ganga
+
+* To test that all is working, try to submit a basic job to the local machine you're running and then to DIRAC:
+ Job().submit()
+ Job( backend=Dirac() ).submit()
 ```
 ```
 
