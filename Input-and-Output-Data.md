@@ -78,5 +78,22 @@ Generally, input data for a job is quite experiment specific. However, Ganga doe
 
 As an example:
 ```
+# Create a test script
+open('my_script3.sh', 'w').write("""#!/bin/bash
+echo $PATH
+ls -ltr
+more __GangaInputData.txt__
+echo "MY TEST FILE" > output_file.txt
+sleep 120
+""")
+import os
+os.system('chmod +x my_script3.sh')
+
+# Submit a job
 j = Job()
-j.inputdata = 
+j.application.exe = File('my_script3.sh')
+j.inputdata = GangaDataset()
+j.inputdata.files = [ LocalFile('*.sh') ]
+j.backend = Local()
+j.submit()
+```
