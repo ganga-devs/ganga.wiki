@@ -163,6 +163,13 @@ j = jobs(0)
 !more $j.outputdir/stdout
 ```
 
+## Job Monitoring
+
+While Ganga is running in interactive mode, a background thread goes through all your active jobs and checks to see what state they are in. Generally, jobs will transition from new -> submitted -> running -> completed/failed. As described above, the `jobs` command will show you the state of your jobs in the Ganga repository. 
+
+In addition to this monitoring, there is also a web GUI provided that can be started using the `--webgui` option which gives a graphical representation of your repository. [NOTE THIS NEEDS TESTING AND MAY NOT WORK AT PRESENT!]
+
+
 ## Scripting and Batch Mode
 
 You can put your ganga commands into a python script and then execute it from the Ganga prompt like this:
