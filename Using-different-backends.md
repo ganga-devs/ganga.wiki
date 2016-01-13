@@ -66,7 +66,7 @@ env > ~/dirac_ui/envfile
 RUNTIME_PATH = GangaDirac
 
 [DIRAC] 
-DiracEnvFile = /home/<username>/dirac/envfile
+DiracEnvFile = /home/<username>/dirac_ui/envfile
 
 [defaults_GridCommand]
 info = dirac-proxy-info
