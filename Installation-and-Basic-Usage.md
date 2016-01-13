@@ -166,7 +166,11 @@ j = jobs(0)
 ## Scripting and Batch Mode
 
 You can put your ganga commands into a python script and then execute it from the Ganga prompt like this:
-```python
+```
+open('submit.py', 'w').write("""
+j = Job()
+j.submit()
+""")
 execfile('submit.py')
 ```
 
