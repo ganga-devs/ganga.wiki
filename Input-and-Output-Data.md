@@ -92,8 +92,7 @@ os.system('chmod +x my_script3.sh')
 # Submit a job
 j = Job()
 j.application.exe = File('my_script3.sh')
-j.inputdata = GangaDataset()
-j.inputdata.files = [ LocalFile('*.sh') ]
+j.inputdata = GangaDataset( files = [ LocalFile('*.sh') ] )
 j.backend = Local()
 j.submit()
 ```
