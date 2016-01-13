@@ -109,7 +109,12 @@ This is a basic file type that refers to a file on the submission host that Gang
 
 #### DiracFile
 
-This will store/retrieve files from Dirac data storage, for example:
+This will store/retrieve files from Dirac data storage. This will require a bit of configuration in `~/.gangarc` to set the correct LFN paths and also where you want the data to go:
+```
+config.DIRAC.DiracLFNBase
+config.Output.DiracFile['defaultSite']
+```
+To use a DiracFile, do something similar to:
 ```
 j = Job()
 j.application.exe = File('my_script2.sh')
@@ -117,6 +122,11 @@ j.inputfiles = [ LocalFile('my_input.txt') ]
 j.outputfiles = [ DiracFile('my_output.txt') ]
 j.backend = Dirac()
 j.submit()
+```
+
+Ganga won't retrieve the output to the submission node so you need to do this manually:
+```
+j.outputfiles.get()
 ```
 
 #### LCGSEFile
