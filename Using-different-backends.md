@@ -14,7 +14,7 @@ j.backend = Local()
 j.submit()
 ```
 
-There are no editable options for the object itself but there are two config options that you can view with `config(Local)`.
+There are no editable options for the object itself but there are two config options that you can view with `config.Local`.
 
 ## Batch Backends
 
