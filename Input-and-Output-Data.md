@@ -55,7 +55,12 @@ j.outputfiles = [ LocalFile('*.txt') ]
 j.submit()
 ```
 
-This will work for all backends as well - Ganga handles the changes in protocol behind the scenes, e.g.:
+After completion, the output files found are copied as above but they are also recorded in the job appropriately:
+```
+j.outputfiles
+```
+
+This will also work for all backends as well - Ganga handles the changes in protocol behind the scenes, e.g.:
 ```
 j = Job()
 j.application.exe = File('my_script2.sh')
