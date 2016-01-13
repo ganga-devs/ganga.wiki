@@ -105,6 +105,8 @@ plugins('gangafiles')
 
 #### LocalFile
 
+This is a basic file type that refers to a file on the submission host that Ganga runs on. As in input file, it will pick up the file and send it with you job, as an output file it will be returned with your job and by default put in the `j.outputdir` directory. 
+
 #### DiracFile
 
 #### LCGSEFile
