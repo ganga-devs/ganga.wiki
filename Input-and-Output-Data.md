@@ -95,3 +95,22 @@ j.inputdata = GangaDataset( files = [ LocalFile('*.sh') ] )
 j.backend = Local()
 j.submit()
 ```
+
+## File Types Available
+
+Ganga provides several File types for accessing data from various sources. To find out what's available, do:
+```
+plugins('gangafiles')
+```
+
+#### LocalFile
+
+#### DiracFile
+
+#### LCGSEFile
+
+#### MassStorageFile
+
+#### GoogleFile
+
+#### WebDAVFile
