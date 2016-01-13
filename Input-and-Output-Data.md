@@ -84,7 +84,6 @@ echo $PATH
 ls -ltr
 more __GangaInputData.txt__
 echo "MY TEST FILE" > output_file.txt
-sleep 120
 """)
 import os
 os.system('chmod +x my_script3.sh')
