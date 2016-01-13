@@ -20,6 +20,9 @@ echo 'Contents:'
 ls -ltr
 echo 'Args: ' $@
 """)
+import os
+os.system('chmod +x my_script.sh')
+
 j = Job()
 j.application = Executable()
 j.application.exe = File('my_script.sh')
