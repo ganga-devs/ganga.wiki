@@ -8,11 +8,13 @@ If you have access to CVMFS, Ganga can be found at `/cvmfs/ganga.cern.ch/`. This
 
 `/cvmfs/ganga.cern.ch/runGanga.sh`
 
+This isn't just a link to the start-up script because it needs to be run from the correct directory. However, it will take all the command line options that the normal ganga script takes.
+
 #### PyPI Install
 
 [In Progress]
 
-#### Ganga Install Script
+#### Ganga Install Scriptno
 
 There is an install script provided [here](http://ganga.web.cern.ch/ganga/download/ganga-install) that will not only download and install Ganga but also all the externals required as well. To run it, download it and do the following:
 
