@@ -52,6 +52,8 @@ For help visit the ATLAS Distributed Analysis Help eGroup:
 Ganga In [1]: 
 ```
 
+Note that the first time you run Ganga it will ask you to create a default `.gangarc` file which you should probably do. In the future, if you want to recreate this default config file, add the option `-g` to the command line.
+
 ## Getting Help
 
 The documentation for all objects and functions in Ganga can be accessed using the help system:
