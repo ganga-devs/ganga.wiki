@@ -73,8 +73,6 @@ This will remove all associated files and directories from disk.
 
 There are several job operations you can perform in bulk from a set of jobs. To obtain a list of jobs, you can either use the array syntax described above or the `select` method:
 
-NOTE THAT AT PRESENT, backend AND application SELECTS DONT WORK - SEE [#76](https://github.com/ganga-devs/ganga/issues/76)
-
 ```
 # can select on ids, name, status, backend, application
 jobs.select(status='new')
