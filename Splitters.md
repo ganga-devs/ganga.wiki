@@ -15,13 +15,13 @@ j.submit()
 This produces 3 subjobs with the arguments:
 ```
 echo hello 1    # subjob 1
-echo hello 2    # subjob 2
-echo hello 3    # subjob 3
+echo world 2    # subjob 2
+echo again 3    # subjob 3
 ```
 
 Each subjob is essentially another `Job` object with all the parameters set appropriately for the subjob. You can check each one by using:
 ```
-j.subjobs()
+j.subjobs
 j.subjobs(0).peek("stdout")
 ```
 
