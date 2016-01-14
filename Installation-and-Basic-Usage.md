@@ -8,6 +8,10 @@ If you have access to CVMFS, Ganga can be found at `/cvmfs/ganga.cern.ch/`. This
 
 `/cvmfs/ganga.cern.ch/runGanga.sh`
 
+For the latest develop branch:
+
+`/cvmfs/ganga.cern.ch/runGanga-workshop.sh`
+
 This isn't just a link to the start-up script because it needs to be run from the correct directory. However, it will take all the command line options that the normal ganga script takes.
 
 #### PyPI Install
