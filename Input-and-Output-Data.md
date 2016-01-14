@@ -112,7 +112,7 @@ This is a basic file type that refers to a file on the submission host that Gang
 This will store/retrieve files from Dirac data storage. This will require a bit of configuration in `~/.gangarc` to set the correct LFN paths and also where you want the data to go:
 ```
 config.DIRAC.DiracLFNBase
-config.Output.DiracFile['defaultSite']
+config.DIRAC.DiracOutputDataSE
 ```
 To use a DiracFile, do something similar to:
 ```
