@@ -62,13 +62,123 @@ j.postprocessors.append(TextMerger(files = ['stdout'],overwrite = True))
 j.postprocessors.append(RootMerger(files = ['thesis_data.root'],overwrite = False))
 ```
 However in the second instance you gain more control as you have access to the Root/TextMerger specific attributes, but at the expense of more code. Choose which objects work best for you.
-
 ## Checkers
+
+A checker is an object which will fail otherwise completed jobs based on certain conditions. However, if a checker is misconfigured the default is to do nothing (pass the job), this is different to the merger.  Currently there are three Checkers:
 
 #### FileChecker
 
+Checks the list of output files and fails job if a particular string is found (or not found). For example, you could do:
+```
+fc = FileChecker(files = ['stdout'], searchStrings = ['Segmentation'])
+```
+
+You can also enforce that your file must exist, by setting filesMustExists to True.
+```
+fc.filesMustExist = True
+```
+If a job does not produce a stdout file, the checker will fail the job. This FileChecker will look in your stdout file and grep the file for the string 'Segmentation'. If it finds it, the job will fail. If you want to fail the job a string doesn’t exist, then you can do:
+```
+fc.searchStrings = [ 'SUCCESS' ]
+fc.failIfFound = False
+```
+
+In this case the FileChecker will fail the job if the string 'SUCCESS' is not found.
+
 #### RootFileChecker
+
+This checks that all your ROOT files are closed properly and have nonzero size. Also checks the merging procedure worked properly. Adding a RootFileChecker to your job will add some protection against hadd failures, and ensure that your ROOT files are mergable.
+If you do
+```
+rfc = RootFileChecker(files = ["*.root"])
+rfc.files = ["*.root"]
+j.postprocessors.append(rfc)
+```
+
+This checker will check that each ROOT file has non-zero file size and is not a zombie. If you also have a merger, it will check the output from hadd, ensure that the sum of the subjob entries is the same as the master job entries, and check that each ROOT file has the same file structure. RootFileChecker inherits from FileChecker so you can also ensure that the ROOT files must exist.
 
 #### CustomChecker
 
+This is probably the most useful checker and allows the user to use private python code to decide if a job should fail or not. The CustomChecker will execute your script and fail the job based on the output. For example, you can make a checker in your home directory called ‘`mychecker.py`’. In this file you must define a function called `check(j)`, which takes in your job as input and returns `True` (pass) or `False` (fail)
+```
+import os
+
+def check(j):
+    outputfile = os.path.join(j.outputdir,'thesis_data.root')
+    return os.path.exists(outputfile)        
+```
+
+Then do in ganga do:
+```
+cc = CustomChecker(module = '~/mychecker.py')
+```
+
+This checker will then fail jobs which don’t produce a 'thesis_data.root' root file.
+
 ## Notifier
+
+The notifier is an object which will email you about your jobs upon completion. The default behaviour is to email when master jobs have finished and when subjobs have failed. Emails are not sent upon failure if the auto-resubmit feature is used. Important note: Emails will only be sent when ganga is running, and so the Notifier is only useful if you have ganga running in the background (e.g. screen session, GangaService). To make a notifier, just do something like:
+```
+n = Notifier(address = 'myaddress.cern.ch')
+```
+
+If you want emails about every subjob, do
+```
+n.verbose = True
+```
+
+
+
+## Management of post processors with your job
+
+You can add multiple post processors to a Job and Ganga will order them to some degree. Mergers appear first, then checkers, then finally the notifier. It will preserve the order within each class though (e.g. The ordering of the checkers is defined by the user). To add some postprocessors to your job, you can do something like
+```
+tm = TextMerger(files=['stdout'],compress = True)
+rm = RootMerger(files=['thesis_data.root'],args = -f6)
+fc = FileChecker(files = ['stdout'],searchString['Segmentation'])
+cc = CustomChecker(module = '~/mychecker.py')
+n = Notifier(address = 'myadress.cern.ch')
+
+j.postprocessors = [tm,rm,fc,cc,n]
+```
+
+or:
+```
+j.postprocessors.append(fc)
+j.postprocessors.append(tm)
+j.postprocessors.append(rm)
+j.postprocessors.append(cc)
+j.postprocessors.append(n)
+```
+
+You can also remove postprocessors:
+```
+In [21]:j.postprocessors
+Out[21]: [SmartMerger (
+ files = [] ,
+ ignorefailed = False ,
+ overwrite = False 
+ ), FileChecker (
+ files = [] ,
+ checkSubjobs = False ,
+ searchStrings = [] ,
+ failIfFound = True 
+ ), Notifier (
+ verbose = False ,
+ address = '' 
+ )]
+
+In [22]:j.postprocessors.remove(FileChecker())
+
+In [23]:j.postprocessors
+Out[23]: [SmartMerger (
+ files = [] ,
+ ignorefailed = False ,
+ overwrite = False 
+ ), Notifier (
+ verbose = False ,
+ address = '' 
+ )]
+
+```
+
