@@ -32,6 +32,18 @@ You can always download a `.zip/.tar.gz` of a release from github [here](https:/
 
 Note that this will not install any of the additional packages Ganga requires so you may have import errors when running. If so, please install the appropriate python packages on your system.
 
+#### For LHCb
+
+* `wget https://github.com/ganga-devs/lhcbsetupproject/raw/master/scripts/lhcb-prepare`
+* `chmod +x $TMPDIR/lhcb-prepare`
+* For the official releases:
+ `./lhcb-prepare -v v601r14`
+* For an in development release:
+`./lhcb-prepare -v -p v601r15`
+* To keep the git history of the project so that you can develop patches and branches etc:
+`./lhcb-prepare -k -p -v v601r15`
+* Finally use `SetupProject ganga v601rxy` to get Ganga or equivalent lb-dev commands.
+
 ## Starting Ganga
 
 As described above, to run Ganga simply execute the `<installdir>/bin/ganga` python script or the helper script in CVMFS. This will start Ganga and it's associated threads as well as provide you with a Ganga IPython prompt that gives you access to the Ganga Public Interface (GPI) on top of the usual IPython functionality:
