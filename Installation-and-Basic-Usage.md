@@ -34,15 +34,30 @@ Note that this will not install any of the additional packages Ganga requires so
 
 #### For LHCb
 
+(This has been tested on lxplus, feel free to open an issue if this fails on cvmfs/CernVM)
+
+First grab the LHCb installer script:
+
 * `wget https://github.com/ganga-devs/lhcbsetupproject/raw/master/scripts/lhcb-prepare`
 * `chmod +x $TMPDIR/lhcb-prepare`
-* For the official releases:
+
+To install locally run one of the following
+
+* For the official Ganga releases:
  `./lhcb-prepare -v v601r14`
-* For an in development release:
+* For an 'in development' release:
 `./lhcb-prepare -v -p v601r15`
+
 * To keep the git history of the project so that you can develop patches and branches etc:
-`./lhcb-prepare -k -p -v v601r15`
-* Finally use `SetupProject ganga v601rxy` to get Ganga or equivalent lb-dev commands.
+`./lhcb-prepare -k -t -v v601r15`
+
+You now have Ganga installed in `$HOME/cmtuser/GANGA/GANGA_v601r15`
+
+To update your install of Ganga to use the latest git code:
+`cd $HOME/cmtuser/GANGA/GANGA_v601r15 ; git checkout develop`
+
+
+* Finally use `SetupProject ganga v601r15` to get a Ganga environment setup.
 
 ## Starting Ganga
 
