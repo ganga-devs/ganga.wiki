@@ -44,17 +44,17 @@ First grab the LHCb installer script:
 To install locally run one of the following
 
 * For the official Ganga releases:
- `./lhcb-prepare -v v601r14`
+ `./lhcb-prepare v601r14`
 * For an 'in development' release:
-`./lhcb-prepare -v -p v601r15`
+`./lhcb-prepare -p v601r15`
 
 * To keep the git history of the project so that you can develop patches and branches etc:
-`./lhcb-prepare -k -t -v v601r15`
+`./lhcb-prepare -k -t v601r15`
 
 You now have Ganga installed in `$HOME/cmtuser/GANGA/GANGA_v601r15`
 
 To update your install of Ganga to use the latest git code:
-`cd $HOME/cmtuser/GANGA/GANGA_v601r15 ; git checkout develop`
+`cd $HOME/cmtuser/GANGA/GANGA_v601r15/install/ganga ; git checkout develop`
 
 
 * Finally use `SetupProject ganga v601r15` to get a Ganga environment setup.
