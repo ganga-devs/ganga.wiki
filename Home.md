@@ -1,6 +1,6 @@
 Welcome to the Ganga wiki!
 
- - [Documentation/Full Tutorial](ganga.readthedocs.org/)
+ - [Documentation/Full Tutorial](http://ganga.readthedocs.org/)
 
 
  - [Git guidelines](/ganga-devs/ganga/wiki/Git-Intro)
