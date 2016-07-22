@@ -31,6 +31,8 @@ The repository's interface can be conceptually simplified down to three methods:
 
 with potentially an additional method to return *all* caches for all objects for efficiency on first load.
 
+This isn't dissimilar to how it works today but it this should clarify the boundaries between the classes and allow some simplification of the code.
+
 Display cache vs. index cache
 =============================
 
