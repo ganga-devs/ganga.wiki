@@ -1,8 +1,42 @@
-The release process for Ganga is in a state of flux while moving to GitHub and Jenkins. As of now, the process is thus:
+Ganga release process
+=====================
 
-1) At https://ganga-ci.cern.ch/jenkins/view/Release/ press 'Run' and enter the release number.
-2) Once the first job ('Start Release') has completed successfully, go to gangage@lxplus.cern.ch and run ``~/bin/test-from-github $VERSION``. That script should walk you through what it needs.
-3) Once you are happy with all the tests, go to https://ganga-ci.cern.ch/jenkins/view/Release/ and press the run button in the far-right job to finish the release.
-4) Go to gangage@lxplus.cern.ch and run ``~/bin/install-from-github $VERSION``
+The release process for Ganga is largely automated with some steps that require manual intervention for historical compatibility or for decisions to be made. The majority of the process is performed through the Jenkins UI.
 
-Once we have fully migrated to GitHub/Jenkins, only step 1 and 3 will be needed and this page will be updated to reflect this.
+For the purpose of this document, the version number ``6.1.21`` will be used but of course, that should be changed to whatever the correct version is.
+
+Issues
+------
+
+Check the GitHub issue list at `<https://github.com/ganga-devs/ganga/milestones/6.1.21>`_ and make sure that there are no open issues or pull requests.
+
+Start the release
+-----------------
+
+Go the the `release page <https://ganga-ci.cern.ch/jenkins/view/Release/>`_ and click the "Run" button at the top of the page. This will open a window asking for the version string. Enter the desired version number ("``6.1.21``") and press "Build".
+
+This will starts the first of the two stages of the build. It will create a release branch on GitHub called ``release/6.1.21`` and will start running the tests on that branch.
+
+There are two Jenkins jobs associated with this step, "Start Release" and "Release Tests".
+
+Changelog
+^^^^^^^^^
+
+Based on the GitHub closed issue list and merged PRs, update the changelog in ``release/ReleaseNotes`` within the ``releases/6.1.21`` branch.
+
+Legacy tests
+------------
+
+Based on the `old TWiki document <https://twiki.cern.ch/twiki/bin/view/ArdaGrid/HowToReleaseProcedure>`_, log on to ``lxplus`` and make sure the proxies are available. E.g., for LHCb, run ``/afs/cern.ch/user/g/gangage/public/generate_lhcb_proxy.sh``.
+
+Log on to the ``gangage`` account and run ``bin/test-from-github 6.1.21``. This will then ask you to run a command in each of the three experiment-specific accounts (``gangalb``, ``gangaat`` and ``gangage``). These should be run in ``screen`` sessions to help with Kerberos tokens expiring. Once all the tests have finished, run the final command given by ``test-from-github`` and it will create HTML output at `<http://ganga.web.cern.ch/ganga/release/6.1.21-pre/reports/latest/html/index.html>`_.
+
+Finish release
+--------------
+
+Once we are happy with the test results, return to the Jenkins `release page <https://ganga-ci.cern.ch/jenkins/view/Release/>`_ and re-run the "Release Tests" to make sure that they've updated the GitHub status for the latest commits on the release branch. Once they're completed, press the run button in the "Finish Release box" which will re-merge the branches, make the GitHub release and upload it to PyPI.
+
+Legacy release
+--------------
+
+The final step is to perform the legacy release actions. Log on to the ``gangage`` account again and run ``bin/release-from-github 6.1.21`` and follow the instructions there to create the LHCb manual.
