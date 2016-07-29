@@ -8,7 +8,7 @@ For the purpose of this document, the version number ``6.1.21`` will be used but
 Issues
 ------
 
-Check the GitHub issue list at `<https://github.com/ganga-devs/ganga/milestones/6.1.21>`_ and make sure that there are no open issues or pull requests.
+Check the GitHub issue list at `<https://github.com/ganga-devs/ganga/milestones/6.1.21>`_ and make sure that there are no open issues or pull requests. Everything on that list should be either merged, closed or deferred to another release.
 
 Start the release
 -----------------
