@@ -38,5 +38,21 @@ Once we are happy with the test results, return to the Jenkins `release page <ht
 
 Legacy release
 --------------
+**This script is missing
 
 The final step is to perform the legacy release actions. Log on to the ``gangage`` account again and run ``bin/release-from-github 6.1.21`` and follow the instructions there to create the LHCb manual.
+
+Copy to AFS
+-----------
+
+Make a copy of the pre version in /afs/cern.ch/sw/ganga/install to the release version.
+
+Release to LHCb
+---------------
+
+Make a JIRA task to request the release for LHCb in the LHCbDEP (LHCb deployment) project
+eg. <https://sft.its.cern.ch/jira/browse/LHCBDEP-3067>
+
+Release to ATLAS / CMVFS
+------------------------
+Copy the tarball to /afs/cern.ch/sw/ganga/www/download/ . Use the copy_tarball.sh 6.1.23 to do this.
