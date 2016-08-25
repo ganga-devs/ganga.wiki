@@ -40,7 +40,7 @@ Legacy release
 --------------
 **This script is missing
 
-The final step is to perform the legacy release actions. Log on to the ``gangage`` account again and run ``bin/release-from-github 6.1.21`` and follow the instructions there to create the LHCb manual.
+The final step is to perform the legacy release actions. Log on to the ``gangage`` account again and run ``bin/install-from-github 6.1.21`` and follow the instructions there to create the LHCb manual.
 
 Copy to AFS
 -----------
