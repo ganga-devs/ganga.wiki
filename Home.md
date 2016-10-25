@@ -6,4 +6,4 @@ Welcome to the Ganga wiki!
  - [Git guidelines](/ganga-devs/ganga/wiki/Git-Intro)
  - [Release process](/ganga-devs/ganga/wiki/Release-process)
 
- - [Ganga managed VMs @CERN](https://gitlab.cern.ch/ai/it-puppet-hostgroup-ganga_jenkins)
+ - [Ganga managed VMs @CERN](https://github.com/ganga-devs/ganga/wiki/GangaVMs)
