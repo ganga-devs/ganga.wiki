@@ -31,6 +31,11 @@ Based on the `old TWiki document <https://twiki.cern.ch/twiki/bin/view/ArdaGrid/
 
 Log on to the ``gangage`` account and run ``bin/test-from-github 6.1.21``. This will then ask you to run a command in each of the three experiment-specific accounts (``gangalb``, ``gangaat`` and ``gangage``). These should be run in ``screen`` sessions to help with Kerberos tokens expiring. Once all the tests have finished, run the final command given by ``test-from-github`` and it will create HTML output at `<http://ganga.web.cern.ch/ganga/release/6.1.21-pre/reports/latest/html/index.html>`_.
 
+Manual Test (strictly optional but preferred!)
+--------------
+Can we please manually test the release in future. Installing it by hand and manually checking that the release branch can submit a basic Dirac job for both GridPP and LHCb Dirac would identify several bugs which have escaped testing in the past.
+Also test the `pip install ganga` once the release has been finished so that we can fix anything broken in this regard sooner rather than later.
+
 Finish release
 --------------
 
