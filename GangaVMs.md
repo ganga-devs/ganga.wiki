@@ -9,11 +9,17 @@ There are VMs at CERN for:
 These machines are named:
 
 gangamon-01.cern.ch  # Monitoring webserver
+
 ganga-ci.cern.ch  # Jenkins web frontend
+
 ganga-ci-worker-01.cern.ch  # Jenkins worker machine
+
 ganga-ci-worker-02.cern.ch
+
 ganga-ci-worker-03.cern.ch
+
 ganga-ci-worker-04.cern.ch
+
 ganga-ci-worker-05.cern.ch
 
 These VM are all managed under the `IT Ganga Jenkins` group.
