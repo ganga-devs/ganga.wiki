@@ -73,4 +73,13 @@ check-new-ganga.py
 ```
 This is run hourly and scrapes the release page of github in order to find out what the latest release is. If it's not available it will be installed using the old `ganga-install` script. It will also email Mark Slater (at present) to say what's happened. Due to the CVMFS machine being vanilla SL6 there is currently no way to do a simple `pip install`. However, it could be possible to clone the repo, select the correct release tag and then copy everything over to the CVMFS folder. This does mean any externals that were required would need to be updated by hand though.
 
+In addition to Ganga, we also provide an installation of the Dirac client, primarily for users of the GridPP Dirac service. This doesn't need to be updated very often at all, but when it does, the following process should be followed:
+
+* Create a proxy somewhere else using:
+```
+dirac-proxy-init -g
+```
+* `scp` this to the cvganga user area at: `/home/cvganga/proxy`
+* Run the command `/home/cvganga/install-dirac.sh` to go through the installation process.
+* Note that you will almost certainly want to change the version number used in this script when doing it!
 
