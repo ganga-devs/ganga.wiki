@@ -57,7 +57,20 @@ Release to LHCb
 Make a JIRA task to request the release for LHCb in the LHCbDEP (LHCb deployment) project
 eg. <https://sft.its.cern.ch/jira/browse/LHCBDEP-3067>
 
-Release to ATLAS / CMVFS
+Release to CMVFS
 ------------------------
-** Should have been done automatically earlier
-Copy the tarball to /afs/cern.ch/sw/ganga/www/download/ . Use the copy_tarball.sh 6.1.23 to do this.
+
+The CVMFS repository `/cvmfs/ganga.cern.ch/` is found at `cvmfs-ganga.cern.ch` which can be reached through `aiadm.cern.ch`. Only CERN users that are members of the `Lxcvmfs-Ganga` can log in to this machine. After this, you can do the following for direct manual intervention:
+```
+sudo -i -u cvganga
+cvmfs_server transaction ganga.cern.ch
+<do stuff at /cvmfs/ganga.cern.ch/>
+cvmfs_server publish ganga.cern.ch
+```
+However, there is a cronjob (access it after `sudo`'ing to cvganga by using the command `crontab -e`) that runs the script:
+```
+check-new-ganga.py
+```
+This is run hourly and scrapes the release page of github in order to find out what the latest release is. If it's not available it will be installed using the old `ganga-install` script. It will also email Mark Slater (at present) to say what's happened. Due to the CVMFS machine being vanilla SL6 there is currently no way to do a simple `pip install`. However, it could be possible to clone the repo, select the correct release tag and then copy everything over to the CVMFS folder. This does mean any externals that were required would need to be updated by hand though.
+
+
