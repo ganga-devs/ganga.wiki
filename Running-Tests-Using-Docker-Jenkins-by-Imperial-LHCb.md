@@ -36,5 +36,11 @@ Basic sequence is shown as 'Start release'→'Release test'→'Finish release'.
 In this project, the version number is parameterized and we have to insert the new version manually at the beginning. It checks if the version has a proper format(_._._ where one-digit numbers are in blanks) and also checks if there are any same version made before. Finally it creates a branch called "release/{VERSION}" from develop branch. It includes making a new release note in release/ReleaseNotes-{VERSION} with version written in it.
 
 2. Release test
-If release started with no typical errors, it would automatically trigger 'Release test' project. 'Release test' project is a pipeline project and it is related directly to projects called 'Ganga-Releasetest', 'GangaDirac-Releasetest', and 'GangaLHCb-Releasetest'. 
+If release started with no typical errors, it would automatically trigger 'Release test' project. 
+'Release test' project is a pipeline project and it is related directly to projects called 'Ganga-Releasetest', 'GangaDirac-Releasetest', and 'GangaLHCb-Releasetest'. 
 All those three runs the tests in 'release/{VERSION}' branch and we can expect all tests would be passes unless there were some changes made in 'develop' branch after PR merging.
+
+3. Finish release
+The last and most important step is to push the changes made in local develop or master branch back into remote git branches. 
+This project is not automatically triggered from 'Release test', only manually.
+After git push, branch 'release/{VERSION}' will be removed.
