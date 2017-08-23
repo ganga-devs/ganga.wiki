@@ -19,14 +19,14 @@ Combinig Docker and Jenkins, we can run individual tests in different containers
 ## Jenkins webpage of Imperial LHCb
 This document will further include process and explanation of Imperial LHCb Jenkins webpage.
 
-# PR(pull request) projects
+### PR(pull request) projects
 Basic starters are PR(pull request) projects shown as Ganga-PR, GangaDirac-PR, and GangaLHCb-PR.
 If there is a pull request made in Ganga github, it automatically triggers above three projects in pull request branch and runs the tests.
 After the tests, we can get results easily back into Ganga github. There are other ways to trigger them and do the retest.
 If we write down "retest this please" on pull request comment, above three projects will be triggered again and runs the tests again. To trigger them individually, we can put a comment of "Ganga test", "LHCb test", and "LHCb test" all corresponding to each projects shown above.
 But your github account name should be in 'Admin list' of Jenkins project or Organization visibility of your account in Ganga developers should be in public, not private.
 
-# Release projects
+### Release projects
 If all tests pass, it gives us a chance to go further ahead and actually include changes(from pull requests) into Ganga github by making a new version of release. Process is shown as 'Start release'→'Release test'→'Finish release'.
 1. Start release
 In this project, the version number is parameterized and we have to insert the new version manually at the beginning. It checks if the version has a proper format(_._._ where one-digit numbers are in blanks) and also checks if there are any same version made before. Finally it creates a branch called "release/{VERSION}" from develop branch. It includes making a new release note in release/ReleaseNotes-{VERSION} with version written in it.
