@@ -26,8 +26,15 @@ After the tests, we can get results easily back into Ganga github. There are oth
 If we write down "retest this please" on pull request comment, above three projects will be triggered again and runs the tests again. To trigger them individually, we can put a comment of "Ganga test", "LHCb test", and "LHCb test" all corresponding to each projects shown above.
 But your github account name should be in 'Admin list' of Jenkins project or Organization visibility of your account in Ganga developers should be in public, not private.
 
+Merging to develop branch is needed 1.test passes, 2. authorization 3. merging conflict
+
 ### Release projects
-If all tests pass, it gives us a chance to go further ahead and actually include changes(from pull requests) into Ganga github by making a new version of release. Process is shown as 'Start release'→'Release test'→'Finish release'.
+If all tests pass, it gives us a chance to go further ahead and actually include changes(from pull requests) into Ganga github by making a new version of release. 
+Basic sequence is shown as 'Start release'→'Release test'→'Finish release'.
+
 1. Start release
 In this project, the version number is parameterized and we have to insert the new version manually at the beginning. It checks if the version has a proper format(_._._ where one-digit numbers are in blanks) and also checks if there are any same version made before. Finally it creates a branch called "release/{VERSION}" from develop branch. It includes making a new release note in release/ReleaseNotes-{VERSION} with version written in it.
+
 2. Release test
+If release started with no typical errors, it would automatically trigger 'Release test' project. 'Release test' project is a pipeline project and it is related directly to projects called 'Ganga-Releasetest', 'GangaDirac-Releasetest', and 'GangaLHCb-Releasetest'. 
+All those three runs the tests in 'release/{VERSION}' branch and we can expect all tests would be passes unless there were some changes made in 'develop' branch after PR merging.
