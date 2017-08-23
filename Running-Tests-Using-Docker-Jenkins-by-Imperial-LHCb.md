@@ -11,8 +11,7 @@ Important properties of Docker are image and container. First, we build an image
 
 ### Jenkins
 For Jenkins, it provides service for continuous integration. Also it is an open source automation server which can actually automate all sorts of tasks such as buildings, testings etc. Using some plugins provided from Jenkins, we can connect Ganga github with Jenkins by using webhook.
-Jenkins web of Imperial LHCb is given as [Jenkins - Imperial LHCb](http://146.179.248.38:8080) based on centos and only be accessible in specified server link.
-     http://146.179.248.38:8080
+Jenkins web of Imperial LHCb is given as [Jenkins - Imperial LHCb](http://146.179.248.38:8080) [http://146.179.248.38:8080] based on centos and only be accessible in specified server link.
 
 ### Docker-Jenkins combined
 Combinig Docker and Jenkins, we can run individual tests in different containers simultaneously with only one OS. Also command line would be simpler since all necessities are included in Dockerfile, all resulting in low-memory. Doesn't repeat the same progress by using cache. Thanks to Jenkins, these tests can be runned automatically and test results are easily shown in Ganga github.
