@@ -1,5 +1,6 @@
 # Running Tests Using Docker-Jenkins
-This document contains detailed explanation of how Docker-Jenkins works and how it could be used as running tests in Ganga. It also includes properties need to be checked to actually improve and stabilize Docker-Jenkins. 
+This document contains detailed explanation of how Docker-Jenkins works and how it could be used as running tests in Ganga. 
+It also includes properties need to be checked to actually improve and stabilize Docker-Jenkins of Imperial LHCb. 
 
 ## Brief Introduction to Docker & Jenkins
 ### Docker
@@ -15,13 +16,18 @@ Jenkins web of Imperial LHCb is given as [Jenkins - Imperial LHCb](http://146.17
 ### Docker-Jenkins combined
 Combinig Docker and Jenkins, we can run individual tests in different containers simultaneously with only one OS. Also command line would be simpler since all necessities are included in Dockerfile, all resulting in low-memory. Doesn't repeat the same progress by using cache. Thanks to Jenkins, these tests can be runned automatically and test results are easily shown in Ganga github.
 
+## Jenkins webpage of Imperial LHCb
+This document will further include process and explanation of Imperial LHCb Jenkins webpage.
 
-This document will include more explanation of Imperial LHCb Jenkins web.
+# PR(pull request) projects
 Basic starters are PR(pull request) projects shown as Ganga-PR, GangaDirac-PR, and GangaLHCb-PR.
 If there is a pull request made in Ganga github, it automatically triggers above three projects in pull request branch and runs the tests.
-After the tests, we can get results easily back into Ganga github. There are other ways to trigger them and do the retest. If we write down "retest this please" on pull request comment, above three projects will be triggered again and runs the tests again. To trigger them individually, we can put a comment of "Ganga test", "LHCb test", and "LHCb test" all corresponding to each projects shown above. But your github account should be in the 'Admin list' or ~~~~~~~~~~
+After the tests, we can get results easily back into Ganga github. There are other ways to trigger them and do the retest.
+If we write down "retest this please" on pull request comment, above three projects will be triggered again and runs the tests again. To trigger them individually, we can put a comment of "Ganga test", "LHCb test", and "LHCb test" all corresponding to each projects shown above.
+But your github account name should be in 'Admin list' of Jenkins project or Organization visibility of your account in Ganga developers should be in public, not private.
 
-If all tests pass, it gives us a chance to go further ahead and actually include changes(from pull requests) into Ganga github by making a new version of release. Process is shown as 'Start release'→'Release test'→'Finish Release'.
+# Release projects
+If all tests pass, it gives us a chance to go further ahead and actually include changes(from pull requests) into Ganga github by making a new version of release. Process is shown as 'Start release'→'Release test'→'Finish release'.
 1. Start release
 In this project, the version number is parameterized and we have to insert the new version manually at the beginning. It checks if the version has a proper format(_._._ where one-digit numbers are in blanks) and also checks if there are any same version made before. Finally it creates a branch called "release/{VERSION}" from develop branch. It includes making a new release note in release/ReleaseNotes-{VERSION} with version written in it.
 2. Release test
