@@ -1,5 +1,5 @@
 # Running Ganga Tests Using Docker-Jenkins
-This document contains detailed explanation of how Docker-Jenkins works and how it could be used as running tests in Ganga. 
+This document contains detailed explanation of how Docker-Jenkins works and how it could be efficiently used for running tests in Ganga. 
 It also includes properties need to be checked to actually improve and stabilize Docker-Jenkins of Imperial LHCb. 
 
 ## Brief Introduction to Docker & Jenkins
