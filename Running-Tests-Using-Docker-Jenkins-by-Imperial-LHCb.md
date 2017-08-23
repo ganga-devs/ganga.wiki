@@ -23,5 +23,5 @@ After the tests, we can get results easily back into Ganga github. There are oth
 
 If all tests pass, it gives us a chance to go further ahead and actually include changes(from pull requests) into Ganga github by making a new version of release. Process is shown as 'Start release'→'Release test'→'Finish Release'.
 1. Start release
-In this project, the version number is parameterized and we have to insert the new version manually at the beginning. It checks if the version has a proper format(0~9.0~9.0~9) and also checks if there are any same version made before. Finally it creates a branch called "release/{VERSION}" from develop branch. It includes making a new release note in release/ReleaseNotes-{VERSION} with version written in it.
+In this project, the version number is parameterized and we have to insert the new version manually at the beginning. It checks if the version has a proper format(_._._ where one-digit numbers are in blanks) and also checks if there are any same version made before. Finally it creates a branch called "release/{VERSION}" from develop branch. It includes making a new release note in release/ReleaseNotes-{VERSION} with version written in it.
 2. Release test
