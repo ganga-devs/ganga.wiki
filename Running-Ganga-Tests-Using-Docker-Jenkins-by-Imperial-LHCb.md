@@ -11,7 +11,7 @@ You can refer to a simple diagram shown below for understanding the process.
 First, we build an image with Dockerfile which includes installation of software, user identification and directory information etc. 
 Of course, they are all necessary for running the tests. 
 Next, we run the image inside individual containers and the tests given in Ganga will run.
-![](http://imgur.com/chzCRpU)
+![Docker image & container](http://i.imgur.com/chzCRpU.jpg)
 
 ### Jenkins
 Jenkins is an open source automation server which can actually automate all sorts of tasks.
