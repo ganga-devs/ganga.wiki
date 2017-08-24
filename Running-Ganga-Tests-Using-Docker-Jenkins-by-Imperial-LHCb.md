@@ -56,7 +56,5 @@ A diagram of basic release process is shown below. In the diagram, I specified b
 
 
 ## Some improvements needed in Jenkins webpage of Imperial LHCb
-In this part, I wrote some necessary improvements needed.
--
-
+In this section, I briefly wrote some of improvements needed.
 
