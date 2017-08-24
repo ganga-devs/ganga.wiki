@@ -53,7 +53,7 @@ This project is not automatically triggered from 'Release test', and only be sta
 After git push, branch 'release/{VERSION}' will be removed.
 
 A diagram of basic release process is shown below. In the diagram, I specified all branches without '-test'.
-
+![Release](http://i.imgur.com/wjgYllH.jpg)
 
 ## Some improvements needed in Jenkins webpage of Imperial LHCb
 In this section, I briefly wrote some of improvements needed.
