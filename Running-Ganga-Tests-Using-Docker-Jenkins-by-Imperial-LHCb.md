@@ -29,7 +29,7 @@ Basic starters are PR(pull request) projects shown as Ganga-PR, GangaDirac-PR, a
 If there is a pull request made in Ganga github, it automatically triggers above three projects in pull request branch and runs the tests.
 After the tests, we can get results easily back into Ganga github PR like example below. 
 ![Tests results in Ganga github PR](http://i.imgur.com/eOXzVOK.jpg)
-For more detailed information of tests results, you can click 'Details' and it will guide you to Jenkins or Travis.
+For more detailed information of tests results, you can click 'Details' on the right of tests and it will guide you to Jenkins or Travis.
 Also there are other ways to trigger them and do the retest.
 If we write down "retest this please" on pull request comment, above three projects will be triggered and runs the tests again. To trigger them individually, we can put a comment of "Ganga test", "Dirac test", and "LHCb test" all corresponding to each projects shown above.
 But your github account name should be in 'Admin list' of Jenkins project to do the retest. Else, organization visibility of your account in Ganga developers should be in public, not private.
