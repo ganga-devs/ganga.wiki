@@ -52,7 +52,7 @@ The last and most important step is merging 'release/{VERSION}' to 'develop' and
 This project is not automatically triggered from 'Release test', and only be started manually.
 After git push, branch 'release/{VERSION}' will be removed.
 
-A diagram of basic release process is shown below. In the diagram, I specified branches without '-test'.
+A diagram of basic release process is shown below. In the diagram, I specified all branches without '-test'.
 
 
 ## Some improvements needed in Jenkins webpage of Imperial LHCb
