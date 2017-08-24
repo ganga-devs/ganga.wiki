@@ -7,7 +7,7 @@ We can also notice that there are still some improvements needed to actually sta
 Docker is one of the software container platform where a group can collaborate and work on codes easily.
 Since there are individual containers in which software is running, we can go through various tests without using individual OS.
 Important properties of Docker are image and container. 
-First, we build an image with Dockerfile which includes installation of software, identify user and directory information etc. 
+First, we build an image with Dockerfile which includes installation of software, user identification and directory information etc. 
 Of course, they are all necessary for running the tests. 
 Next, we run the image inside individual containers and the tests given in Ganga will run.
 Command line would be simpler since all necessities are included in Dockerfile, all resulting in low-memory. 
