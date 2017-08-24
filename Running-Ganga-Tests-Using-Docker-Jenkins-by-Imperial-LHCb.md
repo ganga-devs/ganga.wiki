@@ -23,28 +23,29 @@ Thanks to Jenkins, Ganga tests can be runned automatically and test results are 
 ## Jenkins webpage of Imperial LHCb
 This document further includes process and explanation of Imperial LHCb Jenkins webpage.
 
-### PR(pull request) projects
+### 1. PR(pull request) projects
 Basic starters are PR(pull request) projects shown as Ganga-PR, GangaDirac-PR, and GangaLHCb-PR.
 If there is a pull request made in Ganga github, it automatically triggers above three projects in pull request branch and runs the tests.
 After the tests, we can get results easily back into Ganga github. There are other ways to trigger them and do the retest.
-If we write down "retest this please" on pull request comment, above three projects will be triggered again and runs the tests again. To trigger them individually, we can put a comment of "Ganga test", "LHCb test", and "LHCb test" all corresponding to each projects shown above.
-But your github account name should be in 'Admin list' of Jenkins project or Organization visibility of your account in Ganga developers should be in public, not private.
+If we write down "retest this please" on pull request comment, above three projects will be triggered and runs the tests again. To trigger them individually, we can put a comment of "Ganga test", "Dirac test", and "LHCb test" all corresponding to each projects shown above.
+But your github account name should be in 'Admin list' of Jenkins project to do the retest. Else, organization visibility of your account in Ganga developers should be in public, not private.
+After the tests, we also need authorization from other people in Ganga Developers. If there is no merging conflict, we can finally merge the pull request branch into 'develop'.
 
-Merging to develop branch is needed 1.test passes, 2. authorization 3. merging conflict
-
-### Release projects
+### 2. Release projects
 If all tests pass, it gives us a chance to go further ahead and actually include changes(from pull requests) into Ganga github by making a new version of release. 
 Basic sequence is shown as 'Start release'→'Release test'→'Finish release'.
 
-1. Start release
-In this project, the version number is parameterized and we have to insert the new version manually at the beginning. It checks if the version has a proper format(_._._ where one-digit numbers are in blanks) and also checks if there are any same version made before. Finally it creates a branch called "release/{VERSION}" from develop branch. It includes making a new release note in release/ReleaseNotes-{VERSION} with version written in it.
+1) Start release
+In this project, version number is parameterized and we have to insert a new version manually at the beginning. It checks if the version has a proper format(_._._ where one-digit numbers are in blanks) and also checks if there are any same version made before. Finally it creates a branch called 'release/{VERSION}' from 'develop' branch. It includes making a new release note in release/ReleaseNotes-{VERSION} with version written in it.
 
-2. Release test
+2) Release test
 If release started with no typical errors, it would automatically trigger 'Release test' project. 
-'Release test' project is a pipeline project and it is related directly to projects called 'Ganga-Releasetest', 'GangaDirac-Releasetest', and 'GangaLHCb-Releasetest'. 
-All those three runs the tests in 'release/{VERSION}' branch and we can expect all tests would be passes unless there were some changes made in 'develop' branch after PR merging.
+'Release test' project is a pipeline project and it is connected directly to projects called 'Ganga-Releasetest', 'GangaDirac-Releasetest', and 'GangaLHCb-Releasetest'. 
+All those three run the tests in 'release/{VERSION}' branch and we can expect all tests would pass unless there were some changes made in 'develop' branch after PR merging.
 
-3. Finish release
-The last and most important step is to push the changes made in local develop or master branch back into remote git branches. 
-This project is not automatically triggered from 'Release test', only manually.
+3) Finish release
+The last and most important step is merging 'release/{VERSION}' to 'develop' and 'master' branch and pushing them back into remote git branches. 
+This project is not automatically triggered from 'Release test', and only be started manually.
 After git push, branch 'release/{VERSION}' will be removed.
+
+## Some improvements needed in Jenkins webpage of Imperial LHCb
