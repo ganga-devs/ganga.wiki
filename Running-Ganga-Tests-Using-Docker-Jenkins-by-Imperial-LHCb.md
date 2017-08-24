@@ -16,7 +16,7 @@ Next, we run the image inside individual containers and the tests given in Ganga
 
 ### Jenkins
 Jenkins is an open source automation server which can actually automate all sorts of tasks.
-From above properties, it basically provides service for continuous integration.
+From above properties, it basically provides service for continuous integration and release management.
 Using some plugins given in Jenkins, we can connect Ganga github with Jenkins by using webhook.
 Jenkins webpage of Imperial LHCb is given as [Jenkins - Imperial LHCb](http://146.179.248.38:8080) [http://146.179.248.38:8080] based on centos and only be accessible in specified server link.
 Thanks to Jenkins, Ganga tests can be runned automatically and test results are easily shown in Ganga github.
@@ -27,7 +27,10 @@ This document further includes process and explanation of Imperial LHCb Jenkins 
 ### 1. PR(pull request) projects
 Basic starters are PR(pull request) projects shown as Ganga-PR, GangaDirac-PR, and GangaLHCb-PR.
 If there is a pull request made in Ganga github, it automatically triggers above three projects in pull request branch and runs the tests.
-After the tests, we can get results easily back into Ganga github. There are other ways to trigger them and do the retest.
+After the tests, we can get results easily back into Ganga github PR like example below. 
+![Tests results in Ganga github PR](http://i.imgur.com/eOXzVOK.jpg)
+For more detailed information of tests results, you can click 'Details' and it will guide you to Jenkins or Travis.
+Also there are other ways to trigger them and do the retest.
 If we write down "retest this please" on pull request comment, above three projects will be triggered and runs the tests again. To trigger them individually, we can put a comment of "Ganga test", "Dirac test", and "LHCb test" all corresponding to each projects shown above.
 But your github account name should be in 'Admin list' of Jenkins project to do the retest. Else, organization visibility of your account in Ganga developers should be in public, not private.
 After the tests, we also need authorization from other people in Ganga Developers. If there is no merging conflict, we can finally merge the pull request branch into 'develop'.
