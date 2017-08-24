@@ -6,6 +6,7 @@ We can also notice that there are still some improvements needed to actually sta
 ### Docker
 Docker is one of the software container platform where a group can collaborate and work on codes easily.
 Since there are individual containers in which software is running, we can go through various tests without using individual OS.
+For each set of tests, Docker itself isolates the environment and software setup. 
 Important properties of Docker are image and container.
 You can refer to a simple diagram shown below for understanding the process. 
 First, we build an image with Dockerfile which includes installation of software, user identification and directory information etc. 
