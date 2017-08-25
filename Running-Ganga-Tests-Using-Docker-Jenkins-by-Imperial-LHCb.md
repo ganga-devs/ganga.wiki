@@ -60,7 +60,7 @@ Basic diagram of how PR works is below.
 
 ### 2. Release projects
 If all tests pass, it gives us a chance to go further ahead and actually include changes(from pull requests) into Ganga github by making a new version of release. 
-Basic sequence is shown as 'Start release'→'Release test'→'Finish release'.
+Basic sequence is shown as 'Start release'→'Release test'→'Finish release'. Since we are still working on Release process, we made all branches name to be '-test' tagged behind like 'develop-test', 'master-test', and 'release-test'. Therefore, we can avoid having troubles with actual branches. 'develop-test' and 'master-test' branches are deleted for now but you can easily make one by copying original 'develop' and 'master' branches.
 
 1) Start release
 
