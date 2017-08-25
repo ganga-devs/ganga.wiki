@@ -64,19 +64,19 @@ Basic sequence is shown as 'Start release'→'Release test'→'Finish release'. 
 
 1) Start release
 
-In this project, version number is parameterized and we have to insert a new version manually at the beginning. It checks if the version has a proper format(three one-digit numbers with a dot between them. For example, 6.7.1) and also checks if there are any same version made before. Finally it creates a branch called 'release/{VERSION}' from 'develop' branch. It includes making a new release note in directory release/ReleaseNotes-{VERSION} with version written in it.
+In this project, version number is parameterized and we have to insert a new version manually at the beginning. It checks if the version has a proper format(three one-digit numbers with a dot between them. For example, 6.7.1) and also checks if there are any same version made before. Finally it creates a branch called 'release-test/{VERSION}' from 'develop-test' branch. It includes making a new release note in directory release-test/ReleaseNotes-{VERSION} with version written in it.
 
 2) Release test
 
 If release started with no typical errors, it would automatically trigger 'Release test'.
 'Release test' is a pipeline project and it is connected directly to projects called 'Ganga-Releasetest', 'GangaDirac-Releasetest', and 'GangaLHCb-Releasetest'. 
-All those three run the tests in 'release/{VERSION}' branch and we can expect all tests would pass unless there were some changes made in 'develop' branch after PR merging.
+All those three run the tests in 'release-test/{VERSION}' branch and we can expect all tests would pass unless there were some changes made in 'develop-test' branch after PR merging.
 
 3) Finish release
 
-The last and most important step is merging 'release/{VERSION}' to 'develop' and 'master' branch and pushing them back into remote git branches. 
-This project is not automatically triggered from 'Release test', and only be started manually.
-After git push, branch 'release/{VERSION}' will be removed.
+The last and most important step is merging 'release-test/{VERSION}' to 'develop-test' and 'master-test' branch and pushing them back into remote git branches. 
+This project is not automatically triggered from 'Release test', and can only be started manually in Jenkins.
+After git push, branch 'release-test/{VERSION}' will be removed.
 
 A diagram of basic release process is shown below. In the diagram, I specified all branches without '-test'.
 ![Release](http://i.imgur.com/2lOoDqT.jpg)
@@ -92,6 +92,6 @@ In this section, I briefly wrote problems to be solved and some improvements nee
 
 ### Improvements
 
-- Many changes of pull requests will trigger PR a lot and identical projects will be stacked up in building queue. It would be neat if there is a way to block needless stack ups if there is a building going on due to PR.
-- Images should be left after building since we can use cache property and reduce building time later. However, there would be a lot of images in Docker. We can remove all images in Docker using Cron on a given condition (maybe once a week).
-- Currently focusing on unit tests. 
+- Many changes simultaneously in pull requests will trigger PR a lot and builds of identical projects will be stacked up in queue. It would be neat if there is a way to block needless stack ups if there is a identical building going on due to PR.
+- Images should be left after building since we can use cache property and reduce building time. However, there would be a lot of images in Docker and it would take over a lot of memory. We can remove all images in Docker using Cron job on a given condition (maybe once a week).
+- Currently we are focusing on unit tests only. We can run other tests such as GPI later.
