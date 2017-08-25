@@ -62,7 +62,7 @@ This project is not automatically triggered from 'Release test', and only be sta
 After git push, branch 'release/{VERSION}' will be removed.
 
 A diagram of basic release process is shown below. In the diagram, I specified all branches without '-test'.
-![Release](http://i.imgur.com/nq05ydL.jpg)
+![Release](http://i.imgur.com/2lOoDqT.jpg)
 
 ## Some problems and improvements needed in Docker-Jenkins of Imperial LHCb
 In this section, I briefly wrote problems to be solved and some improvements needed in Docker-Jenkins of Imperial LHCb
