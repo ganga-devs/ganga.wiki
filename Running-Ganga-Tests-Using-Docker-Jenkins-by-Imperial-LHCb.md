@@ -40,6 +40,21 @@ For more detailed information of tests results, you can click 'Details' on the r
 Also there are other ways to trigger them and do the retest.
 If we write down "retest this please" on pull request comment, above three projects will be triggered and runs the tests again. To trigger them individually, we can put a comment of "Ganga test", "Dirac test", and "LHCb test" all corresponding to each projects shown above.
 But your github account name should be in 'Admin list' of Jenkins project to do the retest. Else, organization visibility of your account in Ganga developers should be in public, not private.
+
+For GangaDirac and GangaLHCb, credentials and access problems are quite complicated. Therefore, we decided to show Jenkins configuration for both below.
+
+1. GangaDirac-PR
+> docker build -t ganga-dirac-pr:$BUILD_NUMBER -f python/GangaDirac/test/Dockerfile .
+> docker run --name GangaDiracPR_$BUILD_NUMBER -e vo='gridpp' -v /var/lib/jenkins/.globus:/home/ganga/.globus ganga-dirac-pr:$BUILD_NUMBER || true
+> docker cp GangaDiracPR_$BUILD_NUMBER:/home/ganga/tests.xml $WORKSPACE
+> docker cp GangaDiracPR_$BUILD_NUMBER:/home/ganga/coverage.xml $WORKSPACE
+
+2. GangaLHCb-PR
+> docker build -t ganga-lhcb-pr:$BUILD_NUMBER -f python/GangaLHCb/test/Dockerfile .
+> docker run --privileged --name GangaLHCbPR_$BUILD_NUMBER -v /var/lib/jenkins/.globus:/root/.globus ganga-lhcb-pr:$BUILD_NUMBER || true
+> docker cp GangaLHCbPR_$BUILD_NUMBER:/root/ganga/tests.xml $WORKSPACE
+> docker cp GangaLHCbPR_$BUILD_NUMBER:/root/ganga/coverage.xml $WORKSPACE
+
 After the tests, we also need authorization from other people in Ganga Developers. If there is no merging conflict, we can finally merge the pull request branch into 'develop'.
 Basic diagram of how PR works is below.
 ![PR diagram](http://i.imgur.com/tyUzdI5.jpg)
