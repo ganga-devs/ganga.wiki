@@ -55,6 +55,16 @@ After git push, branch 'release/{VERSION}' will be removed.
 A diagram of basic release process is shown below. In the diagram, I specified all branches without '-test'.
 ![Release](http://i.imgur.com/nq05ydL.jpg)
 
-## Some improvements needed in Jenkins webpage of Imperial LHCb
-In this section, I briefly wrote some of improvements needed.
+## Some problems and improvements needed in Docker-Jenkins of Imperial LHCb
+In this section, I briefly wrote problems to be solved and some improvements needed in Docker-Jenkins of Imperial LHCb
 
+### Errors and Failures of tests
+
+- 5 failures and some skips of tests in GangaDirac
+- sometimes a lag or some errors in GangaLHCb during tests (tests skips also happen in CERN Jenkins)
+- GangaLHCb tests sometimes get totally stuck and impossible to cancel. Only way to solve this problem is to reboot Jenkins.
+
+### Improvements
+
+- Many changes of pull requests will trigger PR a lot and identical projects will be stacked up in building queue. It would be neat if there is a way to block needless stack ups if there is a building going on due to PR.
+- Images should be left after building since we can use cache property and reduce building time later. However, there would be a lot of images in Docker. We can remove all images in Docker using Cron on a given condition (maybe once a week). 
