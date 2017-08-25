@@ -55,7 +55,7 @@ For GangaDirac and GangaLHCb, authorization or credential problems are more comp
 > docker cp GangaLHCbPR_$BUILD_NUMBER:/root/ganga/tests.xml $WORKSPACE
 > docker cp GangaLHCbPR_$BUILD_NUMBER:/root/ganga/coverage.xml $WORKSPACE
 
-Finally, basic diagram of how PR works is located below.
+Finally, basic diagram of how PR works with two independent PRs is located below.
 ![PR diagram](http://i.imgur.com/tyUzdI5.jpg)
 
 ### 2. Release projects
