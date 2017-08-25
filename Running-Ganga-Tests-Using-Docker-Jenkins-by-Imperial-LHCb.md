@@ -9,9 +9,15 @@ Since there are individual containers in which software is running, we can go th
 For each set of tests, Docker itself isolates the environment and software setup. 
 Important properties of Docker are image and container.
 You can refer to a simple diagram shown below for understanding the process. 
-First, we build an image with Dockerfile which includes installation of software, user identification and directory information etc. 
+First, we build an image with Dockerfile which includes installation of software, user identification and directory information etc. Command line of building an image is given as below.
+
+> $ Docker build [options] {image}:{tag}
+
 Of course, they are all necessary for running the tests. 
-Next, we run the image inside individual containers and the tests given in Ganga will run.
+Next, we run the image inside individual containers and the tests given in Ganga will run. Command line is shown below.
+
+> $ Docker run [options] {image}:{tag}
+
 ![Docker image & container](http://i.imgur.com/chzCRpU.jpg)
 
 ### Jenkins
@@ -20,6 +26,7 @@ From above properties, it basically provides service for continuous integration 
 Using some plugins given in Jenkins, we can connect Ganga github with Jenkins by using webhook.
 Jenkins webpage of Imperial LHCb is given as [Jenkins - Imperial LHCb](http://146.179.248.38:8080) [http://146.179.248.38:8080] based on centos and only be accessible in specified server link.
 Thanks to Jenkins, Ganga tests can be runned automatically and test results are easily shown in Ganga github.
+You can write command lines in Jenkins configuration to make a project work in a specified way.
 
 ## Jenkins webpage of Imperial LHCb
 This document further includes process and explanation of Imperial LHCb Jenkins webpage.
@@ -34,6 +41,8 @@ Also there are other ways to trigger them and do the retest.
 If we write down "retest this please" on pull request comment, above three projects will be triggered and runs the tests again. To trigger them individually, we can put a comment of "Ganga test", "Dirac test", and "LHCb test" all corresponding to each projects shown above.
 But your github account name should be in 'Admin list' of Jenkins project to do the retest. Else, organization visibility of your account in Ganga developers should be in public, not private.
 After the tests, we also need authorization from other people in Ganga Developers. If there is no merging conflict, we can finally merge the pull request branch into 'develop'.
+Basic diagram of how PR works is below.
+![PR diagram](http://i.imgur.com/tyUzdI5.jpg)
 
 ### 2. Release projects
 If all tests pass, it gives us a chance to go further ahead and actually include changes(from pull requests) into Ganga github by making a new version of release. 
