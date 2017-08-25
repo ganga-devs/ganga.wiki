@@ -9,7 +9,7 @@ Since there are individual containers in which software is running, we can go th
 For each set of tests, Docker itself isolates the environment and software setup. 
 Important properties of Docker are image and container.
 You can refer to a simple diagram shown below for understanding the process. 
-First, we build an image with Dockerfile which includes installation of software, user identification and directory information etc.
+First, we build an image with Dockerfile which includes installation of software, user identification, directory information, etc.
 
 > $ Docker build [options] {image}:{tag}
 
