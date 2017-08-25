@@ -67,4 +67,5 @@ In this section, I briefly wrote problems to be solved and some improvements nee
 ### Improvements
 
 - Many changes of pull requests will trigger PR a lot and identical projects will be stacked up in building queue. It would be neat if there is a way to block needless stack ups if there is a building going on due to PR.
-- Images should be left after building since we can use cache property and reduce building time later. However, there would be a lot of images in Docker. We can remove all images in Docker using Cron on a given condition (maybe once a week). 
+- Images should be left after building since we can use cache property and reduce building time later. However, there would be a lot of images in Docker. We can remove all images in Docker using Cron on a given condition (maybe once a week).
+- Currently focusing on unit tests. 
