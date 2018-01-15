@@ -77,7 +77,7 @@ In addition to Ganga, we also provide an installation of the Dirac client, prima
 
 * Create a proxy somewhere else using:
 ```
-dirac-proxy-init -g
+dirac-proxy-init -g gridpp_user
 ```
 * `scp` this to the cvganga user area at: `/home/cvganga/proxy`
 * Run the command `/home/cvganga/install-dirac.sh` to go through the installation process.
