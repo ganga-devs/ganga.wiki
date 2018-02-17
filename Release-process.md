@@ -8,7 +8,7 @@ For the purpose of this document, the version number ``7.0.1`` will be used but 
 Issues
 ------
 
-Check the GitHub issue list at `<https://github.com/ganga-devs/ganga/milestones/6.1.21>`_ and make sure that there are no open issues or pull requests. Everything on that list should be either merged, closed or deferred to another release.
+Check the GitHub issue list at `<https://github.com/ganga-devs/ganga/milestones/7.0.0>`_ and make sure that there are no open issues or pull requests. Everything on that list should be either merged, closed or deferred to another release.
 
 Start the release
 -----------------
@@ -20,6 +20,13 @@ When ready go to the Release pipeline on Jenkins, find your branch for the relea
 Jenkins will run the pipeline in Jenkinsfile_release.  This sets up a virtualenv and run the bash script startRelease.sh . The script will take care of updating the version number to the one of the branch name, putting the release notes in the right place and putting a new template in etc. It will also create a new tag on github for the release and attach the release notes to it and then upload the release to pypi. Finally it sets the DEV flag back and pushes the changes back to the release branch.
 
 Finally merge the release branch into develop and the release is finished.
+
+AFS installation
+------------------------
+
+This is important! Don't forget to release to AFS so ATLAS can use it. Also the CVMFS installation takes the one from AFS - there is a cron job on CVMFS that hourly scans the github releases for new releases. If the AFS installation is not there the CVMFS installation will try to run, fail and then no-one can use the LATEST version of CVMFS.
+
+To install on AFS login to the gangage account on lxplus. Run the script bin/install-from-github 7.0.0 .
 
 Release to CMVFS
 ------------------------
