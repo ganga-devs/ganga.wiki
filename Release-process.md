@@ -3,7 +3,7 @@ Ganga release process
 
 The release process for Ganga is largely automated with some steps that require manual intervention for historical compatibility or for decisions to be made. The majority of the process is performed through the Jenkins UI.
 
-For the purpose of this document, the version number ``6.1.21`` will be used but of course, that should be changed to whatever the correct version is.
+For the purpose of this document, the version number ``7.0.1`` will be used but of course, that should be changed to whatever the correct version is.
 
 Issues
 ------
@@ -13,49 +13,13 @@ Check the GitHub issue list at `<https://github.com/ganga-devs/ganga/milestones/
 Start the release
 -----------------
 
-Go the the `release page <https://ganga-ci.cern.ch/jenkins/view/Release/>`_ and click the "Run" button at the top of the page. This will open a window asking for the version string. Enter the desired version number ("``6.1.21``") and press "Build".
+Create a branch for the release with called 'release-7.0.0'. You can only release from branches whose name starts with 'release-' and ends with a legitimate version number that has not bee used before. The version number in the branch name will be the version of the release. On this branch write the release notes in the ReleaseNotes template. Make sure this branch is up to date with all the latest changes.
 
-This will starts the first of the two stages of the build. It will create a release branch on GitHub called ``release/6.1.21`` and will start running the tests on that branch.
+When ready go to the Release pipeline on Jenkins, find your branch for the release in the list and click on the button to build it.
 
-There are two Jenkins jobs associated with this step, "Start Release" and "Release Tests".
+Jenkins will run the pipeline in Jenkinsfile_release.  This sets up a virtualenv and run the bash script startRelease.sh . The script will take care of updating the version number to the one of the branch name, putting the release notes in the right place and putting a new template in etc. It will also create a new tag on github for the release and attach the release notes to it and then upload the release to pypi. Finally it sets the DEV flag back and pushes the changes back to the release branch.
 
-Changelog
-^^^^^^^^^
-
-Based on the GitHub closed issue list and merged PRs, update the changelog in ``release/ReleaseNotes`` within the ``releases/6.1.21`` branch.
-
-Legacy tests
-------------
-
-Based on the `old TWiki document <https://twiki.cern.ch/twiki/bin/view/ArdaGrid/HowToReleaseProcedure>`_, log on to ``lxplus`` and make sure the proxies are available. E.g., for LHCb, run ``/afs/cern.ch/user/g/gangage/public/generate_lhcb_proxy.sh``.
-
-Log on to the ``gangage`` account and run ``bin/test-from-github 6.1.21``. This will then ask you to run a command in each of the three experiment-specific accounts (``gangalb``, ``gangaat`` and ``gangage``). These should be run in ``screen`` sessions to help with Kerberos tokens expiring. Once all the tests have finished, run the final command given by ``test-from-github`` and it will create HTML output at `<http://ganga.web.cern.ch/ganga/release/6.1.21-pre/reports/latest/html/index.html>`_.
-
-Manual Test (strictly optional but preferred!)
---------------
-Can we please manually test the release in future. Installing it by hand and manually checking that the release branch can submit a basic Dirac job for both GridPP and LHCb Dirac would identify several bugs which have escaped testing in the past.
-Also test the `pip install ganga` once the release has been finished so that we can fix anything broken in this regard sooner rather than later.
-
-Finish release
---------------
-
-Once we are happy with the test results, return to the Jenkins `release page <https://ganga-ci.cern.ch/jenkins/view/Release/>`_ and re-run the "Release Tests" to make sure that they've updated the GitHub status for the latest commits on the release branch. Once they're completed, press the run button in the "Finish Release box" which will re-merge the branches, make the GitHub release and upload it to PyPI.
-
-Legacy release
---------------
-
-The final step is to perform the legacy release actions. Log on to the ``gangage`` account again and run ``bin/install-from-github 6.1.21`` and follow the instructions there to create the LHCb manual.
-
-Copy to AFS
------------
-
-Make a copy of the pre version in /afs/cern.ch/sw/ganga/install to the release version. This should already have been done in the previous step.
-
-Release to LHCb
----------------
-** No longer needed - LHCb just takes the release from /cvmfs/ganga.cern.ch/
-Make a JIRA task to request the release for LHCb in the LHCbDEP (LHCb deployment) project
-eg. <https://sft.its.cern.ch/jira/browse/LHCBDEP-3067>
+Finally merge the release branch into develop and the release is finished.
 
 Release to CMVFS
 ------------------------
