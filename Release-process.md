@@ -13,7 +13,7 @@ Check the GitHub issue list at `<https://github.com/ganga-devs/ganga/milestones/
 Start the release
 -----------------
 
-Create a branch for the release with called 'release-7.0.0'. You can only release from branches whose name starts with 'release-' and ends with a legitimate version number that has not bee used before. The version number in the branch name will be the version of the release. On this branch write the release notes in the ReleaseNotes template. Make sure this branch is up to date with all the latest changes.
+Create a branch for the release with called `release-7.0.0`. You can only release from branches whose name starts with 'release-' and ends with a legitimate version number that has not bee used before. The version number in the branch name will be the version of the release. On this branch write the release notes in the ReleaseNotes template. Make sure this branch is up to date with all the latest changes.
 
 When ready go to the Release pipeline on Jenkins, find your branch for the release in the list and click on the button to build it.
 
