@@ -13,7 +13,7 @@ Check the GitHub issue list at `<https://github.com/ganga-devs/ganga/milestones/
 Start the release
 -----------------
 
-Create a branch for the release with called `release-7.0.0`. You can only release from branches whose name starts with 'release-' and ends with a legitimate version number that has not bee used before. The version number in the branch name will be the version of the release. On this branch write the release notes in the ReleaseNotes template. Make sure this branch is up to date with all the latest changes.
+Create a branch for the release with called `release-7.0.0`. You can only release from branches whose name starts with 'release-' and ends with a legitimate version number that has not been used before. The version number in the branch name will be the version of the release. On this branch write the release notes in the ReleaseNotes template. Make sure this branch is up to date with all the latest changes.
 
 When ready go to the Release pipeline on Jenkins, find your branch for the release in the list and click on the button to build it.
 
@@ -24,7 +24,7 @@ Finally merge the release branch into develop and the release is finished.
 AFS installation
 ------------------------
 
-This is important! Don't forget to release to AFS so ATLAS can use it. Also the CVMFS installation takes the one from AFS - there is a cron job on CVMFS that hourly scans the github releases for new releases. If the AFS installation is not there the CVMFS installation will try to run, fail and then no-one can use the LATEST version of CVMFS.
+This is important! Don't forget to release to AFS so ATLAS can use it.
 
 To install on AFS login to the gangage account on lxplus. Run the script bin/install-from-github 7.0.0 .
 
@@ -42,7 +42,9 @@ However, there is a cronjob (access it after `sudo`'ing to cvganga by using the 
 ```
 check-new-ganga.py
 ```
-This is run hourly and scrapes the release page of github in order to find out what the latest release is. If it's not available it will be installed using the old `ganga-install` script. It will also email Mark Slater (at present) to say what's happened. Due to the CVMFS machine being vanilla SL6 there is currently no way to do a simple `pip install`. However, it could be possible to clone the repo, select the correct release tag and then copy everything over to the CVMFS folder. This does mean any externals that were required would need to be updated by hand though.
+This is run hourly and scrapes the release page of github in order to find out what the latest release is. If there is a new release it runs the `ganga-cvmfs-install.sh` script. This creates a virtual env (name given by the version number) in the correct CVMFS location using a version of python 2.7.13 supplied by LCG. It starts the virtualenv and installs ganga (including externals). It then makes a modification to bin/ganga to use the version of python in the user's environment. Subsequently the new CVMFS version is published and the install scripts from the new release are copied back to the home area in case of updates. The results are emailed to the project-ganga-developers mailing list.
+
+There is also a script `ganga-cvmfs-install-dev.sh` that is run once per day that installs the latest version from the develop branch into the DEV folder.
 
 In addition to Ganga, we also provide an installation of the Dirac client, primarily for users of the GridPP Dirac service. This doesn't need to be updated very often at all, but when it does, the following process should be followed:
 
