@@ -42,7 +42,7 @@ However, there is a cronjob (access it after `sudo`'ing to cvganga by using the 
 ```
 check-new-ganga.py
 ```
-This is run hourly and scrapes the release page of github in order to find out what the latest release is. If there is a new release it runs the `ganga-cvmfs-install.sh` script. This creates a virtual env (name given by the version number) in the correct CVMFS location using a version of python 2.7.13 supplied by LCG. It starts the virtualenv and installs ganga (including externals). It then makes a modification to bin/ganga to use the version of python in the user's environment. Subsequently the new CVMFS version is published and the install scripts from the new release are copied back to the home area in case of updates. The results are emailed to the project-ganga-developers mailing list.
+This is run hourly and scrapes the release page of github in order to find out what the latest release is. If there is a new release it runs the `ganga-cvmfs-install.sh` script. This creates a virtual env (name given by the version number) in the correct CVMFS location using a version of python 2.7.13 supplied by LCG. It starts the virtualenv and installs ganga (including externals). It then makes a modification to `bin/ganga` to use the version of python in the user's environment. Subsequently the new CVMFS version is published and the install scripts from the new release are copied back to the home area in case of updates. The results are emailed to the project-ganga-developers mailing list.
 
 There is also a script `ganga-cvmfs-install-dev.sh` that is run once per day that installs the latest version from the develop branch into the DEV folder.
 
