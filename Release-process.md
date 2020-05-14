@@ -31,7 +31,7 @@ To install on AFS login to the gangage account on lxplus. Run the script bin/ins
 Release to CMVFS
 ------------------------
 
-The CVMFS repository `/cvmfs/ganga.cern.ch/` is found at `cvmfs-ganga.cern.ch`. Only CERN users that are members of the `Lxcvmfs-Ganga` can log in to this machine. After this, you can do the following for direct manual intervention:
+The CVMFS repository `/cvmfs/ganga.cern.ch/` is found at `cvmfs-ganga.cern.ch`. Only CERN users that are members of the `Lxcvmfs-Ganga` can log in to this machine. You need to have a valid kerberos ticket to login to this machine - the easiest way to get this is to login via `lxplus` using the same account id as the one to be used on `cvmfs-ganga.cern.ch`. After this, you can do the following for direct manual intervention:
 ```
 sudo -i -u cvganga
 cvmfs_server transaction ganga.cern.ch
