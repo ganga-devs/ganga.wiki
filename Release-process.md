@@ -48,11 +48,9 @@ There is also a script `ganga-cvmfs-install-dev.sh` that is run once per day tha
 
 In addition to Ganga, we also provide an installation of the Dirac client, primarily for users of the GridPP Dirac service. This doesn't need to be updated very often at all, but when it does, the following process should be followed:
 
-* Create a proxy somewhere else using:
-```
-dirac-proxy-init -g gridpp_user
-```
-* `scp` this to the cvganga user area at: `/home/cvganga/proxy`
-* Run the command `/home/cvganga/install-dirac.sh` to go through the installation process.
-* Note that you will almost certainly want to change the version number used in this script when doing it!
+Follow the instructions for installation at https://www.gridpp.ac.uk/wiki/Quick_Guide_to_Dirac . For the proxy, you will need to copy it in from elsewhere. Install in a directory that includes the version number and move the dirac_ui softlink in /cvmfs/ganga/cern.ch to point to the new installation. Edit the bashrc file inside to have 
 
+export X509_CERT_DIR=/cvmfs/lhcb.cern.ch/etc/grid-security/certificates
+export SSL_CERT_DIR=/cvmfs/lhcb.cern.ch/etc/grid-security/certificates
+
+to point to a location that is updated all the time. Do not touch X509_VOMS_DIR.
