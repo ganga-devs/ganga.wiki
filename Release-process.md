@@ -21,13 +21,6 @@ Jenkins will run the pipeline in Jenkinsfile_release.  This sets up a virtualenv
 
 Finally merge the release branch into develop and the release is finished.
 
-AFS installation
-------------------------
-
-This is important! Don't forget to release to AFS so ATLAS can use it.
-
-To install on AFS login to the gangage account on lxplus. Run the script bin/install-from-github 7.0.0 .
-
 Release to CMVFS
 ------------------------
 
