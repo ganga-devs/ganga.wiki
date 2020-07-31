@@ -41,7 +41,7 @@ Creating the release is a fully automated process that is as simple as using the
 
 **Note:** The tag/version number for Ganga should not match any existing tags (GitHub should stop this) and should be of the following form:
   * `<major>.<minor>.<patch>` for full releases
-  * `<major>.<minor>.<patch>-pre<pre-release>` or `<major>.<minor>.<patch>rc<pre-release>` for pre-releases (release candidates). When deploying to PyPI the former will be converted to the latter and so the latter is recommended for consistency.
+  * `<major>.<minor>.<patch>-pre<pre-release>` or `<major>.<minor>.<patch>rc<pre-release>` for pre-releases (release candidates). When deploying to PyPI the former will be converted to the latter and so the latter is recommended for consistency between GitHub tags and PyPI releases.
 
 4) Publish the release by clicking the `Publish release` button after checking the `This is a pre-release` checkbox if relevant. See image below:
 
