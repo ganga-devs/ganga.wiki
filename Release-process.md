@@ -29,19 +29,21 @@ Creating the release is a fully automated process that is as simple as using the
 
 3) On the new release page you will need to fill out three input boxes for:
   * The tag/release (version) number
+    
+    This should not match any existing tags (GitHub should stop this) and should be of the following form:
+     
+    * `<major>.<minor>.<patch>` for full releases
+    * `<major>.<minor>.<patch>-pre<pre-release>` or `<major>.<minor>.<patch>rc<pre-release>` for pre-releases (release candidates). **Note: When deploying to PyPI the former will be converted to the latter and so the latter is recommended for consistency between GitHub tags and PyPI releases**
+       
   * The title for the release, Generally this will be `Ganga <version>` or `Ganga Pre-Release <version>`
-  * The release notes
+  * The release notes *(optional, but recommended)*
 
-  see the images below with example on the right:
+  see the images below depicting the location of the input boxes and example content:
 
 <div align="center">
  <img src="https://github.com/ganga-devs/ganga/wiki/images/release_info.png" width="40%" />
  <img src="https://github.com/ganga-devs/ganga/wiki/images/release_info_example.png" width="40%" />
 </div>
-
-**Note:** The tag/version number for Ganga should not match any existing tags (GitHub should stop this) and should be of the following form:
-  * `<major>.<minor>.<patch>` for full releases
-  * `<major>.<minor>.<patch>-pre<pre-release>` or `<major>.<minor>.<patch>rc<pre-release>` for pre-releases (release candidates). When deploying to PyPI the former will be converted to the latter and so the latter is recommended for consistency between GitHub tags and PyPI releases.
 
 4) Publish the release by clicking the `Publish release` button after checking the `This is a pre-release` checkbox if relevant. See image below:
 
