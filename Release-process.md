@@ -10,16 +10,44 @@ Issues
 
 Check the GitHub issue list at `<https://github.com/ganga-devs/ganga/milestones/7.0.0>`_ and make sure that there are no open issues or pull requests. Everything on that list should be either merged, closed or deferred to another release.
 
-Start the release
+Create the release
 -----------------
 
-Create a branch for the release with called `release-7.0.0`. You can only release from branches whose name starts with 'release-' and ends with a legitimate version number that has not been used before. The version number in the branch name will be the version of the release. On this branch write the release notes in the ReleaseNotes template. Make sure this branch is up to date with all the latest changes.
+Creating the release is a fully automated process that is as simple as using the GitHub release UI. Follow the below steps.
 
-When ready go to the Release pipeline on Jenkins, find your branch for the release in the list and click on the button to build it.
+1) To start with, from the main Ganga project page, click the `Releases` button to navigate to the releases page.
 
-Jenkins will run the pipeline in Jenkinsfile_release.  This sets up a virtualenv and run the bash script startRelease.sh . The script will take care of updating the version number to the one of the branch name, putting the release notes in the right place and putting a new template in etc. It will also create a new tag on github for the release and attach the release notes to it and then upload the release to pypi. Finally it sets the DEV flag back and pushes the changes back to the release branch.
+<div align="center">
+ <img src="https://github.com/ganga-devs/ganga/wiki/images/click_releases.png" width="50%" />
+</div>
 
-Finally merge the release branch into develop and the release is finished.
+2) From the releases page, click `Draft a new release`
+
+<div align="center">
+ <img src="https://github.com/ganga-devs/ganga/wiki/images/draft_new_release.png" width="50%" />
+</div>
+
+3) On the new release page you will need to fill out three input boxes for:
+  * The tag/release (version) number
+  * The title for the release, Generally this will be `Ganga <version>` or `Ganga Pre-Release <version>`
+  * The release notes
+
+  see the images below with example on the right:
+
+<div align="center">
+ <img src="https://github.com/ganga-devs/ganga/wiki/images/release_info.png" width="40%" />
+ <img src="https://github.com/ganga-devs/ganga/wiki/images/release_info_example.png" width="40%" />
+</div>
+
+**Note:** The tag/version number for Ganga should not match any existing tags (GitHub should stop this) and should be of the following form:
+  * `<major>.<minor>.<patch>` for full releases
+  * `<major>.<minor>.<patch>-pre<pre-release>` or `<major>.<minor>.<patch>rc<pre-release>` for pre-releases (release candidates). When deploying to PyPI the former will be converted to the latter and so the latter is recommended for consistency.
+
+4) Publish the release by clicking the `Publish release` button after checking the `This is a pre-release` checkbox if relevant. See image below:
+
+<div align="center">
+ <img src="https://github.com/ganga-devs/ganga/wiki/images/publish_release.png" width="40%" />
+</div>
 
 Release to CMVFS
 ------------------------
