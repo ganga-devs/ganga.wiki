@@ -19,10 +19,8 @@ $ pip install https://github.com/ganga-devs/ganga/tree/database-master/archive/m
 3. Install from `pypi`:
 
 ```bash
-# this is not supported yet
+# Will be updated soon.
 ```
-
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/f9632993-5e18-4481-a0f7-f606d0f74744/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/f9632993-5e18-4481-a0f7-f606d0f74744/Untitled.png)
 
 ## Documentation
 
