@@ -75,7 +75,7 @@ Now one last thing remains to run `gangaDB` with the mentioned controller. Downl
 
 The commands for the respective controllers are ( the controllers are listed in the order of reliability ):
 
-1. **Singularity**: We use a custom image `sif` file that is hosted [here](https://drive.google.com/uc?id=1Z7k9LoFxGQKMjLzoe1D_jL9m5ReeixXk). Users can manually download the sif file and store it in the `gangadir` folder or let `ganga` do it for them. In the case of the latter, the file is downloaded and stored in the `gangadir` folder mentioned in the `gangarc` file.
+1. **Singularity**: We use a custom image `sif` file that is hosted [here](https://cernbox.cern.ch/index.php/s/fv37NbLf24FpoWY). Users can manually download the sif file and store it in the `gangadir` folder or let `ganga` do it for them. In the case of the latter, the file is downloaded and stored in the `gangadir` folder mentioned in the `gangarc` file.
 2. **Docker**: `docker pull mongo`
 3. **uDocker**: `udocker pull mongo`
 
@@ -105,7 +105,7 @@ Previous users of `ganga` who wish to port their old job files to the database c
 
 ```yaml
 # download the migrating script
-$ wget https://raw.githubusercontent.com/ganga-devs/ganga/database-master/ganga/GangaCore/Core/GangaRepository/migrate.py
+$ wget https://raw.githubusercontent.com/ganga-devs/ganga/develop/ganga/GangaCore/Core/GangaRepository/migrate.py
 # run the script and all your jobs will be stored in the database
 $ ganga migrate.py
 ```
