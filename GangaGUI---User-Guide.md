@@ -1,3 +1,1 @@
-# GangaGUI
-
 #TODO
