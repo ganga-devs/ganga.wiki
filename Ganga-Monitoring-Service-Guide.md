@@ -1,5 +1,5 @@
 ## Overview
-Ganga's monitoring service is built using the asyncio service with the aim of minimizing the amount of time needed to monitor jobs and to achieve ...
+Ganga's monitoring service is built using the asyncio service with the aim of minimizing the amount of time needed to monitor jobs and to achieve maximum concurrency benefits.
 
 The monitoring service is in essence a background thread which runs an asyncio event loop. 
 
