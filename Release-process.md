@@ -69,6 +69,8 @@ This is run hourly and scrapes the release page of github in order to find out w
 
 There is also a script `ganga-cvmfs-install-dev.sh` that is run once per day that installs the latest version from the develop branch into the DEV folder.
 
+We use our own python installation, via micromamba. This should match the version number of that used by `lb-dirac`. If this needs updating, don't forget to install the requisite gfal plugins as well: `gfal2`, `gfal2-util`, `python-gfal2`. Also it is nice to install a few useful python packages whilst you are at it: `yaml`, `json`, `pandas`, `numpy` etc.
+
 In addition to Ganga, we also provide an installation of the Dirac client, primarily for users of the GridPP Dirac service. This doesn't need to be updated very often at all, but when it does, the following process should be followed:
 
 Follow the instructions for installation at https://www.gridpp.ac.uk/wiki/Quick_Guide_to_Dirac . For the proxy, you will need to copy it in from elsewhere. Install in a directory that includes the version number and move the dirac_ui softlink in /cvmfs/ganga/cern.ch to point to the new installation. Edit the bashrc file inside to have 
