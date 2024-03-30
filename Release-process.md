@@ -71,6 +71,20 @@ There is also a script `ganga-cvmfs-install-dev.sh` that is run once per day tha
 
 We use our own python installation, via micromamba. This should match the version number of that used by `lb-dirac`. If this needs updating, don't forget to install the requisite gfal plugins as well: `gfal2`, `gfal2-util`, `python-gfal2`. Also it is nice to install a few useful python packages whilst you are at it: `yaml`, `json`, `pandas`, `numpy` etc.
 
+We use the python API for HTCondor. This is a compiled dependency so one installation will not work across multiple platforms. You need to install the wheels explicitly and then add them to the path in the Ganga startup script:
+```
+pip install --only-binary=:all: --python-version 311 --platform manylinux2014_x86_64 --target condor_2_17 htcondor
+pip install --target condor_2_34 htcondor
+```
+then
+```python
+if 'glibc2.17' in platform.platform():
+    sys.path.append('/cvmfs/ganga.cern.ch/Ganga/install/8.7.4/condor_install/condor_2_17')
+else:
+    sys.path.append('/cvmfs/ganga.cern.ch/Ganga/install/8.7.4/condor_install/condor_2_34')
+
+```
+
 In addition to Ganga, we also provide an installation of the Dirac client, primarily for users of the GridPP Dirac service. This doesn't need to be updated very often at all, but when it does, the following process should be followed:
 
 Follow the instructions for installation at https://www.gridpp.ac.uk/wiki/Quick_Guide_to_Dirac . For the proxy, you will need to copy it in from elsewhere. Install in a directory that includes the version number and move the dirac_ui softlink in /cvmfs/ganga/cern.ch to point to the new installation. Edit the bashrc file inside to have 
