@@ -79,9 +79,9 @@ pip install --target condor_2_34 htcondor
 then
 ```python
 if 'glibc2.17' in platform.platform():
-    sys.path.append('/cvmfs/ganga.cern.ch/Ganga/install/8.7.4/condor_install/condor_2_17')
+    sys.path.append('/cvmfs/ganga.cern.ch/Ganga/install/condor_install/condor_2_17')
 else:
-    sys.path.append('/cvmfs/ganga.cern.ch/Ganga/install/8.7.4/condor_install/condor_2_34')
+    sys.path.append('/cvmfs/ganga.cern.ch/Ganga/install/condor_install/condor_2_34')
 
 ```
 
